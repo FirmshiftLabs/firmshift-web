@@ -11,12 +11,19 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+            <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+          </svg>
+        </span>
         <span>Firmshift</span>
         <span class="brand-tag">by FirmshiftLabs</span>
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
+        <a href="#direct-crypto">Direct Crypto</a>
         <a href="#download">Download</a>
         <a href="#faq">FAQ</a>
         <a href="mailto:support@firmshiftlabs.com">Support</a>
@@ -26,22 +33,132 @@
 
   <main>
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Windows 10 / 11 (64-bit) Desktop Utility</span>
-        <h1>Onboard profile studio and firmware utility for GameSir G7 Pro and T7 Pro.</h1>
-        <p class="lead">Manage official GameSir firmware editions, wireless Xbox compatibility, Xbox 360 dongle mode, Dock RGB lighting, and comfort/accessibility profiles for offline, co-op, and simulation play in one local Windows application.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/FirmshiftLabs/Firmshift/releases/latest">Download Free ($0)</a>
-          <a class="btn btn-secondary" href="#pricing">View Pricing</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Onboard profile studio and firmware utility for GameSir G7 Pro and T7 Pro.</h1>
+          <p class="lead">Manage official GameSir firmware editions, wireless Xbox compatibility, Xbox 360 dongle mode, Dock RGB lighting, and comfort profiles for offline, co-op, and simulation play in one local Windows application.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/FirmshiftLabs/Firmshift/releases/latest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+              </svg>
+              Download Free ($0)
+            </a>
+            <a class="btn btn-secondary" href="#pricing">View Licenses</a>
+          </div>
+          <div class="meta-strip">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+              Windows 10 / 11 (64-bit)
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+              EN, RU, ES-MX, PT-BR, IT
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.5 8 8 8s8-3 8-8V7l-8-4Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              Local runtime, zero telemetry
+            </span>
+          </div>
         </div>
-        <p class="meta-line">Current builds: Firmshift 2.3.0 (G7 Pro) and Firmshift T7 Pro 1.1.0. Interface in 5 languages (EN, RU, ES-MX, PT-BR, IT). Zero telemetry.</p>
+
+        <aside class="workbench" aria-label="Firmshift release overview">
+          <div class="workbench-bar">
+            <span>Release Inspector</span>
+            <div class="workbench-tabs" role="tablist" aria-label="Controller editions">
+              <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb="g7">G7 Pro 2.3.0</button>
+              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="t7">T7 Pro 1.1.0</button>
+            </div>
+          </div>
+          <div class="workbench-body">
+            <div class="wb-panel active" id="wb-g7" role="tabpanel">
+              <div class="pad-stage">
+                <svg class="pad-svg" viewBox="0 0 120 74" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M34 16h52c14 0 22 10 25 26 2 11-1 22-10 24-7 1-12-5-16-12H35c-4 7-9 13-16 12-9-2-12-13-10-24C12 26 20 16 34 16Z"></path>
+                  <circle cx="34" cy="34" r="7"></circle>
+                  <path d="M47 42h10M52 37v10"></path>
+                  <circle cx="72" cy="42" r="6"></circle>
+                  <circle cx="88" cy="29" r="2"></circle>
+                  <circle cx="94" cy="35" r="2"></circle>
+                  <circle cx="88" cy="41" r="2"></circle>
+                  <circle cx="82" cy="35" r="2"></circle>
+                  <rect x="52" y="21" width="16" height="5" rx="2"></rect>
+                </svg>
+                <div class="pad-meta">
+                  <strong>Firmshift 2.3.0</strong>
+                  <span>Controller Studio + bundled G7Pair 0.4.6</span>
+                </div>
+              </div>
+              <div class="spec-rows">
+                <div class="spec-row">
+                  <span class="spec-key">Dual-Track FW</span>
+                  <span class="spec-val tabular">5.4.2 / 6.3.7 &amp; 5.4.4 / 6.3.9</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Xbox 360 Mode</span>
+                  <span class="spec-val tabular">Free v6.19 / v6.20 (48 kHz)</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Live Input Tester</span>
+                  <span class="spec-val tabular">250 Hz front &amp; back map</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Archive Size</span>
+                  <span class="spec-val tabular">66,408,570 bytes</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-panel" id="wb-t7" role="tabpanel">
+              <div class="pad-stage">
+                <svg class="pad-svg pad-svg-direct" viewBox="0 0 120 74" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M35 17h50c13 0 21 9 24 25 2 11-1 21-10 23-7 1-11-5-16-11H37c-5 6-9 12-16 11-9-2-12-12-10-23 3-16 11-25 24-25Z"></path>
+                  <circle cx="35" cy="34" r="6.5"></circle>
+                  <path d="M47 42h10M52 37v10"></path>
+                  <circle cx="71" cy="42" r="5.5"></circle>
+                  <circle cx="87" cy="29" r="2"></circle>
+                  <circle cx="93" cy="35" r="2"></circle>
+                  <circle cx="87" cy="41" r="2"></circle>
+                  <circle cx="81" cy="35" r="2"></circle>
+                  <path d="M55 24h10" stroke-width="2.4"></path>
+                </svg>
+                <div class="pad-meta">
+                  <strong>Firmshift T7 Pro 1.1.0</strong>
+                  <span>Dedicated Tri-Mode wireless unlock utility</span>
+                </div>
+              </div>
+              <div class="spec-rows">
+                <div class="spec-row">
+                  <span class="spec-key">Supported Units</span>
+                  <span class="spec-val">RetroGreen Hall / TMR / Sugar</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Wired-Only Guard</span>
+                  <span class="spec-val">Auto-blocks before checkout</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Stock Recovery</span>
+                  <span class="spec-val tabular">Free V1.24 / V1.11</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Archive Size</span>
+                  <span class="spec-val tabular">53,983,158 bytes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section id="features" class="section">
       <div class="container">
-        <h2 class="section-title">Two Windows Tools, One Clear Workflow</h2>
-        <p class="section-sub">Download and verify controller compatibility for free before purchasing any optional license. All software runs locally on your PC.</p>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Two Windows Tools, One Clear Workflow</h2>
+            <p class="section-sub">Download and run the free compatibility check before purchasing any optional license. Everything runs locally on your PC.</p>
+          </div>
+        </div>
         <div class="grid-2">
           <article class="card">
             <h3>Firmshift 2.3.0 for GameSir G7 Pro</h3>
@@ -69,14 +186,24 @@
 
     <section id="pricing" class="section section-alt">
       <div class="container">
-        <h2 class="section-title">Simple One-Time Pricing</h2>
-        <p class="section-sub">No subscriptions. Licenses are bound to your PC with free PC transfer support. Upgrade anytime by paying only the difference between tiers.</p>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Simple One-Time Pricing</h2>
+            <p class="section-sub">No subscriptions. Lifetime PC license with free PC transfer support. Upgrade anytime by paying only the difference.</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Payment method pricing">
+            <button class="mode-btn active" type="button" data-mode="card">Card Checkout (Creem)</button>
+            <button class="mode-btn" type="button" data-mode="direct">Direct 0% Fee (USDT / USDC)</button>
+          </div>
+        </div>
 
-        <h3 class="sub-heading">Firmshift for GameSir G7 Pro</h3>
+        <h3 class="sub-heading first">Firmshift for GameSir G7 Pro</h3>
         <div class="grid-4">
           <article class="card">
             <h3>Free</h3>
-            <div class="price">$0</div>
+            <div class="price-row">
+              <div class="price">$0</div>
+            </div>
             <div class="price-note">Download and use immediately</div>
             <ul class="feature-list">
               <li>Wuchang &amp; ZZZ wireless Xbox editions</li>
@@ -91,8 +218,11 @@
 
           <article class="card">
             <h3>Basic</h3>
-            <div class="price">$4</div>
-            <div class="price-note">Card checkout $4. Direct 0% fee (Peanut / USDT / USDC): $3</div>
+            <div class="price-row">
+              <div class="price" data-card="$4" data-direct="$3">$4</div>
+              <span class="price-alt" data-card="Direct: $3" data-direct="Card: $4">Direct: $3</span>
+            </div>
+            <div class="price-note" data-card="Card checkout via Creem" data-direct="0% fee via Solana USDT / USDC">Card checkout via Creem</div>
             <ul class="feature-list">
               <li>Everything in Free</li>
               <li>Full Controller Studio (22 buttons incl. back buttons)</li>
@@ -101,13 +231,16 @@
               <li>2-device Bluetooth quick swap</li>
               <li>1 official shell theme</li>
             </ul>
-            <a class="btn btn-primary btn-block" data-creem-product="g7pro-basic" href="https://www.creem.io/product/prod_33gzN9hiI8Q1zbKagXEdyf" target="_blank" rel="noopener noreferrer">Buy Basic ($4)</a>
+            <a class="btn btn-primary btn-block buy-btn" data-tier="basic" data-card-href="https://www.creem.io/product/prod_33gzN9hiI8Q1zbKagXEdyf" data-card-label="Buy Basic ($4)" data-direct-label="Pay Basic ($3) Crypto" href="https://www.creem.io/product/prod_33gzN9hiI8Q1zbKagXEdyf" target="_blank" rel="noopener noreferrer">Buy Basic ($4)</a>
           </article>
 
           <article class="card">
             <h3>Plus</h3>
-            <div class="price">$12</div>
-            <div class="price-note">Card checkout $12. Direct 0% fee (Peanut / USDT / USDC): $10</div>
+            <div class="price-row">
+              <div class="price" data-card="$12" data-direct="$10">$12</div>
+              <span class="price-alt" data-card="Direct: $10" data-direct="Card: $12">Direct: $10</span>
+            </div>
+            <div class="price-note" data-card="Card checkout via Creem" data-direct="0% fee via Solana, EVM or Tron">Card checkout via Creem</div>
             <ul class="feature-list">
               <li>Everything in Basic</li>
               <li>Original stock restore (2.5.1 / 1.5.5)</li>
@@ -115,13 +248,16 @@
               <li>Custom trigger response &amp; sniper shift %</li>
               <li>Wired &amp; Bluetooth Steam Input (Gyro + L4-R5)</li>
             </ul>
-            <a class="btn btn-primary btn-block" data-creem-product="g7pro-plus" href="https://www.creem.io/product/prod_39h2onm4F7nl2TZRf26zB6" target="_blank" rel="noopener noreferrer">Buy Plus ($12)</a>
+            <a class="btn btn-primary btn-block buy-btn" data-tier="plus" data-card-href="https://www.creem.io/product/prod_39h2onm4F7nl2TZRf26zB6" data-card-label="Buy Plus ($12)" data-direct-label="Pay Plus ($10) Crypto" href="https://www.creem.io/product/prod_39h2onm4F7nl2TZRf26zB6" target="_blank" rel="noopener noreferrer">Buy Plus ($12)</a>
           </article>
 
           <article class="card card-highlight">
             <h3>Everything</h3>
-            <div class="price">$18</div>
-            <div class="price-note">Card checkout $18. Direct 0% fee (Peanut / USDT / USDC): $16</div>
+            <div class="price-row">
+              <div class="price" data-card="$18" data-direct="$16">$18</div>
+              <span class="price-alt" data-card="Direct: $16" data-direct="Card: $18">Direct: $16</span>
+            </div>
+            <div class="price-note" data-card="Card checkout via Creem" data-direct="0% fee via Solana, EVM or Tron">Card checkout via Creem</div>
             <ul class="feature-list">
               <li>Everything in Plus</li>
               <li>All 18 official shell themes</li>
@@ -130,7 +266,7 @@
               <li>Live 1% mod sliders without reflashing</li>
               <li>Comfort presets &amp; .g7pack backup packs</li>
             </ul>
-            <a class="btn btn-primary btn-block" data-creem-product="g7pro-everything" href="https://www.creem.io/product/prod_2VZxTHR66xaZdAU7fQXLzV" target="_blank" rel="noopener noreferrer">Buy Everything ($18)</a>
+            <a class="btn btn-primary btn-block buy-btn" data-tier="everything" data-card-href="https://www.creem.io/product/prod_2VZxTHR66xaZdAU7fQXLzV" data-card-label="Buy Everything ($18)" data-direct-label="Pay Everything ($16) Crypto" href="https://www.creem.io/product/prod_2VZxTHR66xaZdAU7fQXLzV" target="_blank" rel="noopener noreferrer">Buy Everything ($18)</a>
           </article>
         </div>
 
@@ -138,7 +274,9 @@
         <div class="grid-2">
           <article class="card">
             <h3>Compatibility Check &amp; Stock Recovery</h3>
-            <div class="price">$0</div>
+            <div class="price-row">
+              <div class="price">$0</div>
+            </div>
             <div class="price-note">Always free before purchase</div>
             <ul class="feature-list">
               <li>Verifies RetroGreen Hall, RetroGreen TMR, or White Sugar</li>
@@ -150,88 +288,228 @@
 
           <article class="card card-highlight">
             <h3>T7 Pro Lifetime License</h3>
-            <div class="price">$10</div>
-            <div class="price-note">Card checkout $10. Direct 0% fee (Peanut / USDT / USDC): $8</div>
+            <div class="price-row">
+              <div class="price" data-card="$10" data-direct="$8">$10</div>
+              <span class="price-alt" data-card="Direct: $8" data-direct="Card: $10">Direct: $8</span>
+            </div>
+            <div class="price-note" data-card="Card checkout via Creem (Visa, Mastercard, Apple Pay, Google Pay)" data-direct="0% fee via Solana, EVM or Tron">Card checkout via Creem (Visa, Mastercard, Apple Pay, Google Pay)</div>
             <ul class="feature-list">
               <li>Wireless Xbox Series X|S &amp; Xbox One support on stock 2.4G receiver</li>
               <li>Keep RetroGreen identity or choose White Sugar</li>
               <li>1-click stock recovery for warranty or resale</li>
               <li>Free PC transfer support</li>
             </ul>
-            <a class="btn btn-primary btn-block" data-creem-product="t7pro-lifetime" href="https://www.creem.io/product/prod_6fV3ZBTR6gOOORpMvCGWY6" target="_blank" rel="noopener noreferrer">Buy T7 Pro ($10)</a>
+            <a class="btn btn-primary btn-block buy-btn" data-tier="t7pro" data-card-href="https://www.creem.io/product/prod_6fV3ZBTR6gOOORpMvCGWY6" data-card-label="Buy T7 Pro ($10)" data-direct-label="Pay T7 Pro ($8) Crypto" href="https://www.creem.io/product/prod_6fV3ZBTR6gOOORpMvCGWY6" target="_blank" rel="noopener noreferrer">Buy T7 Pro ($10)</a>
           </article>
         </div>
 
-        <div class="callout callout-info">
-          <strong>Payment &amp; Activation:</strong> Card checkout (Visa, Mastercard, Apple Pay, Google Pay) is processed by Creem as Merchant of Record. For 0%-fee direct payment ($3 / $10 / $16 for G7 Pro, $8 for T7 Pro via Peanut or USDT/USDC), message Discord (<code>karlliyon</code>) or email <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a>. After purchasing, export your <code>request .txt</code> file inside Firmshift and send it with your receipt to receive your signed offline license key.
+        <div id="direct-crypto" class="crypto-helper">
+          <div class="crypto-head">
+            <div>
+              <h3>Direct 0%-Fee Crypto Checkout (USDT / USDC)</h3>
+              <p>Select your license tier to filter compatible networks and copy the exact deposit address.</p>
+            </div>
+            <span class="tabular" id="crypto-amount-badge" style="font-weight:700;color:var(--direct);font-size:1.05rem;">Selected: $16 USD</span>
+          </div>
+
+          <div class="tier-pills" role="group" aria-label="Direct crypto tier">
+            <button class="tier-pill" type="button" data-tier-select="basic" data-amount="3">G7 Pro Basic ($3)</button>
+            <button class="tier-pill" type="button" data-tier-select="plus" data-amount="10">G7 Pro Plus ($10)</button>
+            <button class="tier-pill active" type="button" data-tier-select="everything" data-amount="16">G7 Pro Everything ($16)</button>
+            <button class="tier-pill" type="button" data-tier-select="t7pro" data-amount="8">T7 Pro Lifetime ($8)</button>
+          </div>
+
+          <div class="wallet-list">
+            <div class="wallet-row" data-min="0.5">
+              <div class="wallet-net">
+                <strong>Solana</strong>
+                <span>USDT or USDC only. Minimum $0.50</span>
+              </div>
+              <div class="wallet-addr">
+                <code>3DUX6cKNNXU8qpw1bvxmry4XbpX64paNpBRJh5cELttp</code>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-copy" type="button" data-copy="3DUX6cKNNXU8qpw1bvxmry4XbpX64paNpBRJh5cELttp">Copy Address</button>
+            </div>
+
+            <div class="wallet-row" data-min="5">
+              <div class="wallet-net">
+                <strong>EVM Universal</strong>
+                <span>Arbitrum, Base, Optimism, Polygon, BNB (BEP20), Ethereum (USDT / USDC). Minimum $5</span>
+              </div>
+              <div class="wallet-addr">
+                <code>0xa2f7b470d6b91776727e9af6bc169eefefcb5efe</code>
+                <div class="wallet-lock-msg">Unavailable under $5 minimum. Use Solana above for $3 orders.</div>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-copy" type="button" data-copy="0xa2f7b470d6b91776727e9af6bc169eefefcb5efe">Copy Address</button>
+            </div>
+
+            <div class="wallet-row" data-min="5">
+              <div class="wallet-net">
+                <strong>Tron (TRC-20)</strong>
+                <span>USDT only. Minimum $5</span>
+              </div>
+              <div class="wallet-addr">
+                <code>TPNn4EX8kmTMnE4GHFMYyhg6iBNBdftVAn</code>
+                <div class="wallet-lock-msg">Unavailable under $5 minimum. Use Solana above for $3 orders.</div>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-copy" type="button" data-copy="TPNn4EX8kmTMnE4GHFMYyhg6iBNBdftVAn">Copy Address</button>
+            </div>
+          </div>
+
+          <div class="crypto-foot">
+            <p><strong>Network safety:</strong> Do not send native <code>SOL</code> or <code>TRX</code>. Deposits bridge via Rhino.fi with up to +/-0.1% variance (USDC on Arbitrum arrives 100%). Deposits below the network minimum may be lost.</p>
+            <p><strong>Key activation:</strong> After paying by card or crypto, export your <code>request .txt</code> file inside Firmshift and send it with your receipt or transaction hash to Discord <code>karlliyon</code> or <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a>.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="download" class="section">
+    <section class="section">
       <div class="container">
-        <h2 class="section-title">Download &amp; Verification</h2>
-        <p class="section-sub">Official compiled packages are hosted on GitHub Releases. Verify the SHA-256 checksum after downloading.</p>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Real Hardware Tests</h2>
+            <p class="section-sub">Watch live console and PC demonstrations recorded on retail controllers by @Karlliyon1.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a class="video-card" href="https://www.youtube.com/watch?v=JbGf4u9J2g8" target="_blank" rel="noopener noreferrer">
+            <div class="video-card-top">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              Watch on YouTube
+            </div>
+            <h3>GameSir T7 Pro Retro-Green Wireless on Xbox</h3>
+            <p>Waking Xbox Series X and playing wirelessly using the stock 2.4G receiver.</p>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=x3IJyrn82KI" target="_blank" rel="noopener noreferrer">
+            <div class="video-card-top">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              Watch on YouTube
+            </div>
+            <h3>GameSir G7 Pro Wireless + 3.5mm Audio on Xbox 360</h3>
+            <p>Running directly on modded Xbox 360 hardware with no external adapter.</p>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=axnygmF0LfE" target="_blank" rel="noopener noreferrer">
+            <div class="video-card-top">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              Watch on YouTube
+            </div>
+            <h3>GameSir G7 Pro Safe Wireless Flash Guide</h3>
+            <p>Step-by-step walkthrough covering firmware pairing, checks, and setup order.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Download &amp; Verification</h2>
+            <p class="section-sub">Official compiled packages are hosted on GitHub Releases. Copy and verify the SHA-256 checksum after downloading.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/FirmshiftLabs/Firmshift/releases/latest">Open GitHub Releases (latest)</a>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Archive</th>
                 <th>Size</th>
-                <th>SHA-256</th>
+                <th>SHA-256 Checksum</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><code>Firmshift_2.3.0.zip</code><br><small>G7 Pro + Controller Studio + G7Pair 0.4.6</small></td>
-                <td>66,408,570 bytes</td>
-                <td><code>99DDBAAAA766F7250382C11A184D757D0587D6022260B9D08777C78F4860018A</code></td>
+                <td><code>Firmshift_2.3.0.zip</code><br><small style="color:var(--subtle);">G7 Pro + Controller Studio + G7Pair 0.4.6</small></td>
+                <td class="tabular">66,408,570 bytes</td>
+                <td>
+                  <div class="sha-cell">
+                    <code>99DDBAAAA766F7250382C11A184D757D0587D6022260B9D08777C78F4860018A</code>
+                    <button class="btn btn-secondary btn-sm btn-copy" type="button" data-copy="99DDBAAAA766F7250382C11A184D757D0587D6022260B9D08777C78F4860018A">Copy Hash</button>
+                  </div>
+                </td>
               </tr>
               <tr>
-                <td><code>Firmshift_T7Pro_1.1.0.zip</code><br><small>T7 Pro Tri-Mode Utility</small></td>
-                <td>53,983,158 bytes</td>
-                <td><code>073D60C1696AF8280EB48CB57B78B214A9CD4BA671C8EE77D700A8668AB3C761</code></td>
+                <td><code>Firmshift_T7Pro_1.1.0.zip</code><br><small style="color:var(--subtle);">T7 Pro Tri-Mode Utility</small></td>
+                <td class="tabular">53,983,158 bytes</td>
+                <td>
+                  <div class="sha-cell">
+                    <code>073D60C1696AF8280EB48CB57B78B214A9CD4BA671C8EE77D700A8668AB3C761</code>
+                    <button class="btn btn-secondary btn-sm btn-copy" type="button" data-copy="073D60C1696AF8280EB48CB57B78B214A9CD4BA671C8EE77D700A8668AB3C761">Copy Hash</button>
+                  </div>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div class="cta-row" style="margin-top: 20px;">
-          <a class="btn btn-primary" href="https://github.com/FirmshiftLabs/Firmshift/releases/latest">Open GitHub Releases (latest)</a>
-        </div>
-        <ol class="steps">
+        <ol class="steps-grid">
           <li>Use Windows 10 or Windows 11 (64-bit).</li>
-          <li>Extract the full ZIP archive into a normal folder such as <code>C:\Firmshift</code>. Do not run directly from inside the ZIP.</li>
+          <li>Extract the full ZIP into a normal folder such as <code>C:\Firmshift</code>.</li>
           <li>Enable Windows Developer Mode in Windows Settings.</li>
-          <li>Close GameSir Nexus and Steam before launching <code>Firmshift.exe</code> or <code>Firmshift_T7Pro.exe</code>.</li>
+          <li>Close GameSir Nexus and Steam before launching Firmshift.</li>
         </ol>
       </div>
     </section>
 
-    <section id="faq" class="section section-alt">
+    <section id="faq" class="section">
       <div class="container">
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-sub">Straight answers on compatibility, updates, antivirus warnings, and license transfers.</p>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-sub">Straight answers on compatibility, updates, antivirus warnings, and license transfers.</p>
+          </div>
+        </div>
         <div class="faq-list">
-          <div class="faq-item">
-            <h3>Why does the official GameSir Nexus app fail to update my dongle to special-edition firmware?</h3>
-            <p>The original GameSir Nexus updater only targets factory-shipped special-edition dongles. Firmshift flashes official GameSir firmware packages adapted for newer standard factory dongle batches.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Why did my antivirus or Windows SmartScreen show a warning?</h3>
-            <p>Firmshift is an unsigned Windows desktop utility that communicates with local USB and controller driver interfaces, which can trigger heuristic warnings on some scanners. Every release is checked with Microsoft Defender before upload. Verify the SHA-256 checksum on this page before running.</p>
-          </div>
-          <div class="faq-item">
-            <h3>What happens if I change PCs or reinstall Windows?</h3>
-            <p>Your lifetime license can be transferred to a new PC free of charge. Open Firmshift on the new PC, export your request file, and send it to support with your previous receipt or license info.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Will Firmshift T7 Pro work on my wired-only T7 or T7 Pro Floral?</h3>
-            <p>No. Wired-only models lack 2.4G wireless hardware. Download the free check tool first; it detects your hardware and automatically blocks unsupported models before checkout.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How do I contact support or report an issue?</h3>
-            <p>Email <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a> or message Discord <code>karlliyon</code>. Guides and hardware tests are posted on <a href="https://www.youtube.com/@Karlliyon1">YouTube (@Karlliyon1)</a>.</p>
-          </div>
+          <details class="faq-item" open>
+            <summary>
+              <span>Why does the official GameSir Nexus app fail to update my dongle to special-edition firmware?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-body">
+              <p>The original GameSir Nexus updater only targets factory-shipped special-edition dongles. Firmshift flashes official GameSir firmware packages adapted for newer standard factory dongle batches.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Why did my antivirus or Windows SmartScreen show a warning?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Firmshift is an unsigned Windows desktop utility that communicates with local USB and controller driver interfaces, which can trigger heuristic warnings on some scanners. Every release is checked with Microsoft Defender before upload. Verify the SHA-256 checksum on this page before running.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What happens if I change PCs or reinstall Windows?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Your lifetime license can be transferred to a new PC free of charge. Open Firmshift on the new PC, export your request file, and send it to support with your previous receipt or license info.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Will Firmshift T7 Pro work on my wired-only T7 or T7 Pro Floral?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-body">
+              <p>No. Wired-only models lack 2.4G wireless hardware. Download the free check tool first; it detects your hardware and automatically blocks unsupported models before checkout.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do I contact support or report an issue?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Email <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a> or message Discord <code>karlliyon</code>. Guides and hardware tests are posted on <a href="https://www.youtube.com/@Karlliyon1">YouTube (@Karlliyon1)</a>.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -257,5 +535,142 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var wbTabs = document.querySelectorAll('.wb-tab');
+      wbTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-wb');
+          wbTabs.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.wb-panel').forEach(function (panel) {
+            panel.classList.toggle('active', panel.id === 'wb-' + target);
+          });
+        });
+      });
+
+      var currentMode = 'card';
+      var cryptoBox = document.getElementById('direct-crypto');
+      var amountBadge = document.getElementById('crypto-amount-badge');
+      var modeBtns = document.querySelectorAll('.mode-btn');
+      var tierPills = document.querySelectorAll('.tier-pill');
+      var walletRows = document.querySelectorAll('.wallet-row');
+
+      function selectCryptoTier(tier, scrollToBox) {
+        var amount = 16;
+        tierPills.forEach(function (pill) {
+          var isMatch = pill.getAttribute('data-tier-select') === tier;
+          pill.classList.toggle('active', isMatch);
+          if (isMatch) {
+            amount = parseFloat(pill.getAttribute('data-amount'));
+          }
+        });
+        if (amountBadge) {
+          amountBadge.textContent = 'Selected: $' + amount + ' USD';
+        }
+        walletRows.forEach(function (row) {
+          var minAmt = parseFloat(row.getAttribute('data-min'));
+          var locked = amount < minAmt;
+          row.classList.toggle('locked', locked);
+          var copyBtn = row.querySelector('.btn-copy');
+          if (copyBtn) {
+            copyBtn.disabled = locked;
+          }
+        });
+        if (scrollToBox && cryptoBox) {
+          cryptoBox.classList.add('focused');
+          cryptoBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          window.setTimeout(function () {
+            cryptoBox.classList.remove('focused');
+          }, 1800);
+        }
+      }
+
+      function applyMode(mode) {
+        currentMode = mode;
+        document.body.classList.toggle('mode-direct', mode === 'direct');
+        modeBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+        });
+        document.querySelectorAll('[data-card][data-direct]').forEach(function (el) {
+          el.textContent = el.getAttribute('data-' + mode);
+        });
+        document.querySelectorAll('.buy-btn').forEach(function (btn) {
+          if (mode === 'direct') {
+            btn.textContent = btn.getAttribute('data-direct-label');
+            btn.setAttribute('href', '#direct-crypto');
+            btn.removeAttribute('target');
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-direct');
+          } else {
+            btn.textContent = btn.getAttribute('data-card-label');
+            btn.setAttribute('href', btn.getAttribute('data-card-href'));
+            btn.setAttribute('target', '_blank');
+            btn.setAttribute('rel', 'noopener noreferrer');
+            btn.classList.remove('btn-direct');
+            btn.classList.add('btn-primary');
+          }
+        });
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      document.querySelectorAll('.buy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          if (currentMode === 'direct') {
+            ev.preventDefault();
+            selectCryptoTier(btn.getAttribute('data-tier'), true);
+          }
+        });
+      });
+
+      tierPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          selectCryptoTier(pill.getAttribute('data-tier-select'), false);
+        });
+      });
+
+      document.querySelectorAll('.btn-copy').forEach(function (btn) {
+        var defaultText = btn.textContent;
+        btn.addEventListener('click', function () {
+          if (btn.disabled) {
+            return;
+          }
+          var val = btn.getAttribute('data-copy');
+          function markCopied() {
+            btn.textContent = 'Copied';
+            btn.classList.add('copied');
+            window.setTimeout(function () {
+              btn.textContent = defaultText;
+              btn.classList.remove('copied');
+            }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(markCopied, function () {
+              markCopied();
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = val;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            markCopied();
+          }
+        });
+      });
+
+      selectCryptoTier('everything', false);
+    })();
+  </script>
 </body>
 </html>
