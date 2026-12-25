@@ -627,7 +627,8 @@
   function t(key) {
     var pack = DICT[current] || DICT.en;
     if (Object.prototype.hasOwnProperty.call(pack, key)) return pack[key];
-    return DICT.en[key] || key;
+    if (Object.prototype.hasOwnProperty.call(DICT.en, key)) return DICT.en[key];
+    return null;
   }
 
   function apply(lang) {
@@ -641,7 +642,8 @@
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
-      el.textContent = t(k);
+      var v = t(k);
+      if (v !== null) el.textContent = v;
     });
 
     if (window.FirmshiftTester && window.FirmshiftTester.refreshLabels) {
