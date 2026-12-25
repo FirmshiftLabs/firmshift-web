@@ -1884,6 +1884,98 @@ th {
   font-size: 1.6rem;
 }
 
+.claim-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--tab-track);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 5px;
+  margin-top: 16px;
+}
+
+.claim-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.claim-tab:hover {
+  color: var(--text);
+}
+
+.claim-tab.active {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.claim-tab[data-claim-tab="crypto"].active {
+  color: var(--direct);
+}
+
+.claim-hint {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--direct-soft);
+  border: 1px solid var(--direct-line);
+  color: var(--text);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.claim-hint[hidden],
+.claim-panel[hidden] {
+  display: none;
+}
+
+.claim-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.claim-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.claim-field select:focus-visible,
+.claim-field input:focus-visible,
+.claim-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.crypto-claim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+
+@media (max-width: 560px) {
+  .claim-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
 .claim-form {
   display: grid;
   gap: 18px;

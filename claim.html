@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Claim License Key | Firmshift</title>
-  <meta name="description" content="Download your offline Firmshift license key after card checkout on Creem.">
+  <meta name="description" content="Download your offline Firmshift license key after Creem card checkout or Direct Crypto USDT / USDC transfer.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FirmshiftLabs">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://firmshiftlabs.com/claim.html">
   <meta property="og:image" content="https://firmshiftlabs.com/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=20261225f">
+  <link rel="stylesheet" href="styles.css?v=20261225g">
   <script>
     (function () {
       try {
@@ -60,19 +60,51 @@
   <main class="legal-doc">
     <div class="claim-card">
       <h1>Claim License Key</h1>
-      <p class="meta-line" style="margin-top:0;">For Creem card orders on Firmshift 2.3.1+ and T7 Pro 1.1.1+.</p>
+      <p class="meta-line" style="margin-top:0;">Instant offline license delivery for Firmshift 2.3.1+ and T7 Pro 1.1.1+.</p>
+
+      <div class="claim-tabs" role="tablist" aria-label="Payment method">
+        <button class="claim-tab active" type="button" role="tab" id="tab-card" aria-selected="true" data-claim-tab="card">Card Order (Creem)</button>
+        <button class="claim-tab" type="button" role="tab" id="tab-crypto" aria-selected="false" data-claim-tab="crypto">Direct Crypto (USDT / USDC)</button>
+      </div>
 
       <div class="claim-alert claim-alert-info" id="claim-status" hidden role="status" aria-live="polite"></div>
 
       <form id="claim-form" class="claim-form" novalidate>
-        <div class="claim-field">
-          <label for="order-id">Order ID (from Creem receipt or redirect URL)</label>
-          <input type="text" id="order-id" name="orderId" autocomplete="off" placeholder="ord_..." required>
+        <div class="claim-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
+          <div class="claim-field">
+            <label for="order-id">Order ID (from Creem receipt or redirect URL)</label>
+            <input type="text" id="order-id" name="orderId" autocomplete="off" placeholder="ord_...">
+          </div>
+
+          <div class="claim-field">
+            <label for="buyer-email">Purchase Email</label>
+            <input type="email" id="buyer-email" name="email" autocomplete="email" placeholder="you@example.com">
+          </div>
         </div>
 
-        <div class="claim-field">
-          <label for="buyer-email">Purchase Email</label>
-          <input type="email" id="buyer-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <div class="claim-panel" id="panel-crypto" role="tabpanel" aria-labelledby="tab-crypto" hidden>
+          <p class="claim-hint">
+            G7 Pro Basic ($3) is supported on <strong>Solana only</strong> (network minimum $0.50). All EVM networks and Tron TRC-20 require <strong>$5.00+</strong> (Tron accepts USDT only). Your license tier is detected automatically from the verified on-chain amount.
+          </p>
+
+          <div class="claim-field">
+            <label for="crypto-chain">Payment Network</label>
+            <select id="crypto-chain" name="chain">
+              <option value="solana">Solana (USDT / USDC, min $0.50)</option>
+              <option value="arbitrum">Arbitrum (USDT / USDC, min $5)</option>
+              <option value="base">Base (USDC, min $5)</option>
+              <option value="polygon">Polygon (USDT / USDC, min $5)</option>
+              <option value="bsc">BNB Smart Chain / BEP20 (USDT / USDC, min $5)</option>
+              <option value="optimism">Optimism (USDT / USDC, min $5)</option>
+              <option value="ethereum">Ethereum Mainnet (USDT / USDC, min $5)</option>
+              <option value="tron">Tron TRC-20 (USDT only, min $5)</option>
+            </select>
+          </div>
+
+          <div class="claim-field">
+            <label for="crypto-txhash">Transaction Hash (TXID or explorer link)</label>
+            <input type="text" id="crypto-txhash" name="txHash" autocomplete="off" spellcheck="false" placeholder="Base58 signature from your Solana wallet or Solscan link">
+          </div>
         </div>
 
         <div class="claim-field">
@@ -106,8 +138,8 @@
       </section>
 
       <div class="claim-note">
-        <p><strong>Need manual help?</strong> Direct Crypto orders, tier upgrades, and free PC transfers are still handled directly via Discord <code>karlliyon</code> or <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a>.</p>
-        <p>Each Creem order can claim one offline PC license automatically. If you reinstall Windows or replace your PC, send your order ID and new request file for a free transfer.</p>
+        <p><strong>Need manual help?</strong> Secondary EVM networks (Gnosis, Celo, Plasma, Tempo, Kaia), tier upgrades, and free PC transfers are handled via Discord <code>karlliyon</code> or <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a>.</p>
+        <p>Each order or transaction can claim one offline PC license automatically. If you reinstall Windows or replace your PC, send your order ID or TXID and new request file for a free transfer.</p>
       </div>
     </div>
   </main>
@@ -131,7 +163,9 @@
 
   <script>
     (function () {
-      var API_URL = 'https://firmshift-claim-api.firmshiftlabs.workers.dev/api/claim';
+      var CARD_API_URL = 'https://firmshift-claim-api.firmshiftlabs.workers.dev/api/claim';
+      var CRYPTO_API_URL = 'https://firmshift-claim-api.firmshiftlabs.workers.dev/api/claim-crypto';
+
       var themeBtn = document.getElementById('theme-toggle');
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
@@ -141,8 +175,14 @@
         });
       }
 
+      var tabCard = document.getElementById('tab-card');
+      var tabCrypto = document.getElementById('tab-crypto');
+      var panelCard = document.getElementById('panel-card');
+      var panelCrypto = document.getElementById('panel-crypto');
       var orderInput = document.getElementById('order-id');
       var emailInput = document.getElementById('buyer-email');
+      var chainSelect = document.getElementById('crypto-chain');
+      var txHashInput = document.getElementById('crypto-txhash');
       var fileInput = document.getElementById('request-file');
       var dropZone = document.getElementById('drop-zone');
       var reqArea = document.getElementById('request-text');
@@ -156,10 +196,54 @@
       var dlBtn = document.getElementById('btn-download-key');
       var copyBtn = document.getElementById('btn-copy-key');
       var lastFilename = 'license.key';
+      var activeTab = 'card';
+
+      function updateTxPlaceholder() {
+        var ch = chainSelect.value;
+        if (ch === 'solana') {
+          txHashInput.placeholder = 'Base58 signature from your Solana wallet or Solscan link';
+        } else if (ch === 'tron') {
+          txHashInput.placeholder = '64-char hex TXID or Tronscan link';
+        } else {
+          txHashInput.placeholder = '0x... 64-char hex hash or explorer link';
+        }
+      }
+
+      function setTab(mode) {
+        activeTab = mode === 'crypto' ? 'crypto' : 'card';
+        var isCrypto = activeTab === 'crypto';
+        tabCard.classList.toggle('active', !isCrypto);
+        tabCard.setAttribute('aria-selected', isCrypto ? 'false' : 'true');
+        tabCrypto.classList.toggle('active', isCrypto);
+        tabCrypto.setAttribute('aria-selected', isCrypto ? 'true' : 'false');
+        panelCard.hidden = isCrypto;
+        panelCrypto.hidden = !isCrypto;
+        submitBtn.className = isCrypto ? 'btn btn-direct btn-block' : 'btn btn-primary btn-block';
+        submitBtn.textContent = isCrypto ? 'Verify TXID & Get License Key' : 'Get License Key';
+        setStatus('info', '');
+        resultBox.hidden = true;
+      }
+
+      tabCard.addEventListener('click', function () { setTab('card'); });
+      tabCrypto.addEventListener('click', function () { setTab('crypto'); });
+      chainSelect.addEventListener('change', updateTxPlaceholder);
 
       var params = new URLSearchParams(window.location.search);
       var preOrder = params.get('order_id') || params.get('checkout_id') || '';
       if (preOrder && orderInput) orderInput.value = preOrder;
+
+      var preChain = (params.get('chain') || '').trim().toLowerCase();
+      if (preChain && chainSelect.querySelector('option[value="' + preChain + '"]')) {
+        chainSelect.value = preChain;
+      }
+      updateTxPlaceholder();
+
+      var preMethod = (params.get('method') || '').trim().toLowerCase();
+      if (preMethod === 'crypto' && !preOrder) {
+        setTab('crypto');
+      } else {
+        setTab('card');
+      }
 
       function setStatus(kind, msg) {
         statusBox.hidden = !msg;
@@ -238,44 +322,68 @@
       form.addEventListener('submit', async function (ev) {
         ev.preventDefault();
         resultBox.hidden = true;
-        var orderId = orderInput.value.trim();
-        var email = emailInput.value.trim();
         var requestText = reqArea.value;
 
-        if (!orderId || !email || !requestText.trim()) {
-          setStatus('error', 'Fill in your Order ID, purchase email, and request .txt file.');
-          return;
-        }
-        if (!inspectLocalRequest(requestText)) {
+        if (!requestText.trim() || !inspectLocalRequest(requestText)) {
           setStatus('error', 'Your request .txt does not contain a valid Firmshift G7 Pro or T7 Pro Hardware ID.');
           return;
         }
 
+        var url = CARD_API_URL;
+        var payload;
+        var idleLabel = 'Get License Key';
+
+        if (activeTab === 'crypto') {
+          var chain = chainSelect.value;
+          var txHash = txHashInput.value.trim();
+          if (!chain || !txHash) {
+            setStatus('error', 'Select the payment network and paste your transaction hash (TXID).');
+            return;
+          }
+          url = CRYPTO_API_URL;
+          payload = { chain: chain, txHash: txHash, requestText: requestText };
+          idleLabel = 'Verify TXID & Get License Key';
+          submitBtn.textContent = 'Verifying on-chain...';
+          setStatus('info', 'Checking the transaction on-chain and signing your license key.');
+        } else {
+          var orderId = orderInput.value.trim();
+          var email = emailInput.value.trim();
+          if (!orderId || !email) {
+            setStatus('error', 'Fill in your Order ID, purchase email, and request .txt file.');
+            return;
+          }
+          payload = { orderId: orderId, email: email, requestText: requestText };
+          submitBtn.textContent = 'Checking order...';
+          setStatus('info', 'Verifying your Creem order and signing your license key.');
+        }
+
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Checking order...';
-        setStatus('info', 'Verifying your Creem order and signing your license key.');
 
         try {
-          var resp = await fetch(API_URL, {
+          var resp = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ orderId: orderId, email: email, requestText: requestText })
+            body: JSON.stringify(payload)
           });
           var data = await resp.json().catch(function () { return {}; });
           if (!resp.ok || !data.ok) {
-            setStatus('error', data.error || 'Could not claim license key. Check your order details and try again.');
+            setStatus('error', data.error || 'Could not claim license key. Check your details and try again.');
             return;
           }
           lastFilename = data.filename || 'license.key';
-          resultTier.textContent = data.tierLabel || '';
+          var tierText = data.tierLabel || '';
+          if (activeTab === 'crypto' && data.amountUsd && data.tokenSymbol) {
+            tierText = tierText + ' ($' + data.amountUsd + ' ' + data.tokenSymbol + ')';
+          }
+          resultTier.textContent = tierText;
           resultToken.value = data.token || '';
           resultBox.hidden = false;
           setStatus('ok', data.reused ? 'Existing license key retrieved for this PC.' : 'License key generated and ready to download.');
         } catch (err) {
-          setStatus('error', 'Claim server is currently unreachable. If you just paid, contact Discord karlliyon or support@firmshiftlabs.com with your receipt and request .txt.');
+          setStatus('error', 'Claim server is currently unreachable. If you just paid, contact Discord karlliyon or support@firmshiftlabs.com with your receipt or TXID and request .txt.');
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Get License Key';
+          submitBtn.textContent = idleLabel;
         }
       });
 

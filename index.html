@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://firmshiftlabs.com/">
   <meta property="og:image" content="https://firmshiftlabs.com/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=20261225f">
+  <link rel="stylesheet" href="styles.css?v=20261225g">
   <script>
     (function () {
       try {
@@ -593,8 +593,11 @@
           </div>
 
           <div class="crypto-foot">
-            <p><strong>Network safety:</strong> Do not send native <code>SOL</code> or <code>TRX</code>. Deposits bridge via Rhino.fi with up to +/-0.1% variance (USDC on Arbitrum arrives 100%). Deposits below the network minimum may be lost.</p>
-            <p><strong>Key activation:</strong> After paying by card or crypto, export your <code>request .txt</code> file inside Firmshift and send it with your receipt or transaction hash to Discord <code>karlliyon</code> or <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a>.</p>
+            <p data-i18n="crypto.safety"><strong>Network safety:</strong> Do not send native <code>SOL</code> or <code>TRX</code>. Deposits bridge via Rhino.fi with up to +/-0.1% variance (USDC on Arbitrum arrives 100%). Deposits below the network minimum may be lost.</p>
+            <p data-i18n="crypto.activate"><strong>Key activation:</strong> After paying on Solana, Arbitrum, Base, Polygon, BSC, Optimism, Ethereum, or Tron TRC-20, claim your key automatically 24/7 with your TXID and <code>request .txt</code> file. Secondary networks (Gnosis, Celo, Plasma, Tempo, Kaia) are verified manually via Discord <code>karlliyon</code> or support@firmshiftlabs.com.</p>
+            <div class="crypto-claim-row">
+              <a class="btn btn-direct btn-sm" href="claim.html?method=crypto" data-i18n="crypto.claim_btn">Claim Key with TXID</a>
+            </div>
           </div>
         </div>
       </div>
@@ -910,8 +913,8 @@
     </div>
   </div>
 
-  <script src="i18n.js?v=20261225f"></script>
-  <script src="gamepad-tester.js?v=20261225f"></script>
-  <script src="app.js?v=20261225f"></script>
+  <script src="i18n.js?v=20261225g"></script>
+  <script src="gamepad-tester.js?v=20261225g"></script>
+  <script src="app.js?v=20261225g"></script>
 </body>
 </html>
