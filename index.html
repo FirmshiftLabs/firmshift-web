@@ -48,7 +48,6 @@
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <select class="lang-select" id="lang-select" aria-label="Language">
           <option value="en">EN</option>
-          <option value="vi">VI</option>
           <option value="ru">RU</option>
           <option value="es">ES</option>
           <option value="pt">PT</option>
@@ -89,7 +88,7 @@
             </span>
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-              <span data-i18n="hero.meta2">EN, VI, RU, ES, PT, IT</span>
+              <span data-i18n="hero.meta2">EN, RU, ES, PT, IT</span>
             </span>
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.5 8 8 8s8-3 8-8V7l-8-4Z"></path><path d="m9 12 2 2 4-4"></path></svg>
@@ -243,10 +242,11 @@
             <div class="finder-group">
               <span class="finder-label" data-i18n="finder.q2">2. What do you want to do?</span>
               <div class="finder-pills" role="group" aria-label="Goal">
-                <button class="finder-pill active" type="button" data-finder-goal="xbox" data-i18n="finder.goal.xbox">Wireless Xbox / Xbox 360</button>
-                <button class="finder-pill" type="button" data-finder-goal="studio" data-i18n="finder.goal.studio">Studio, RGB &amp; Back Buttons</button>
-                <button class="finder-pill" type="button" data-finder-goal="themes" data-i18n="finder.goal.themes">18 Themes &amp; Wireless Gyro</button>
-                <button class="finder-pill" type="button" data-finder-goal="stock" data-i18n="finder.goal.stock">Restore Factory Stock</button>
+                <button class="finder-pill active" type="button" data-finder-goal="xbox" data-i18n="finder.goal.xbox">Free Wireless Xbox &amp; Xbox 360 ($0)</button>
+                <button class="finder-pill" type="button" data-finder-goal="btfix" data-i18n="finder.goal.btfix">Fix 2.5.5 Bluetooth XInput (M+B)</button>
+                <button class="finder-pill" type="button" data-finder-goal="studio" data-i18n="finder.goal.studio">Controller Studio, RGB &amp; Combos (Basic)</button>
+                <button class="finder-pill" type="button" data-finder-goal="stock" data-i18n="finder.goal.stock">Restore Stock &amp; Trigger Mix (Plus)</button>
+                <button class="finder-pill" type="button" data-finder-goal="themes" data-i18n="finder.goal.themes">18 Themes, 2.4G Gyro &amp; Sliders (Everything)</button>
               </div>
             </div>
           </div>
@@ -255,6 +255,7 @@
               <span class="finder-badge" id="finder-badge">Supported</span>
               <h3 id="finder-heading">Firmshift G7 Pro Free ($0)</h3>
               <p id="finder-desc">Includes Wuchang and ZZZ wireless Xbox editions, free Xbox 360 dongle mode (48 kHz audio), Anti-Pause Lock, and bundled G7Pair 0.4.6.</p>
+              <ul class="finder-features" id="finder-list"></ul>
             </div>
             <a class="btn btn-primary btn-sm" id="finder-cta" href="#download" style="align-self:flex-start;">Download Free ($0)</a>
           </div>
@@ -439,7 +440,7 @@
               <li>Full Controller Studio (22 buttons incl. back buttons)</li>
               <li>Multi-button combos &amp; 0m mic no-sleep</li>
               <li>Dock Rainbow RGB &amp; Home Ring battery indicator</li>
-              <li>2-device Bluetooth quick swap</li>
+              <li>2-device BT quick swap (restores PC BT XInput on 2.5.5+ via M + B)</li>
               <li>1 official shell theme</li>
             </ul>
             <a class="btn btn-primary btn-block buy-btn" data-tier="basic" data-card-href="https://www.creem.io/product/prod_33gzN9hiI8Q1zbKagXEdyf" data-card-label="Buy Basic ($4)" data-direct-label="Pay Basic ($3) Crypto" href="https://www.creem.io/product/prod_33gzN9hiI8Q1zbKagXEdyf" target="_blank" rel="noopener noreferrer">Buy Basic ($4)</a>
@@ -792,6 +793,16 @@
             </summary>
             <div class="faq-body">
               <p data-i18n="faq.a1">The original GameSir Nexus updater only targets factory-shipped special-edition dongles. Firmshift flashes official GameSir firmware packages adapted for newer standard factory dongle batches.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q_bt">My G7 Pro lost PC Bluetooth XInput after updating to firmware 2.5.5 / 5.4.4 / 6.3.9. Can Firmshift restore it?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq.a_bt">Yes. Official GameSir firmware 2.5.5 / 5.4.4 / 6.3.9 locked Bluetooth to Android DInput by default and removed the built-in PC Bluetooth XInput switch. In Firmshift 2.3.0 Track 2, enabling 2-Device BT Quick Swap (included in Basic and previewable in the free 7-minute demo) restores PC Bluetooth XInput by holding M + B for 1 second, and Android DInput by holding M + A for 1 second, while keeping 1000Hz XInputHID and wireless RF fixes. You can also stay on Free Track 1 Classic if you need Xbox 360 Mode or Steam Gyro.</p>
             </div>
           </details>
 

@@ -53,38 +53,574 @@
   var finderBadge = document.getElementById('finder-badge');
   var finderHeading = document.getElementById('finder-heading');
   var finderDesc = document.getElementById('finder-desc');
+  var finderList = document.getElementById('finder-list');
   var finderCta = document.getElementById('finder-cta');
 
   var VERDICTS = {
     en: {
-      x360: { ok: true, badge: 'Supported', title: 'USB Multi-Hub X360 v0.3.0 (Free, GPL-3.0)', desc: 'Runs on Xbox 360 RGH, JTAG, BadUpdate, and ABadAvatar in 1 DashLaunch slot with 48 kHz USB audio and up to 4 Xbox One / Series controllers.', cta: 'View Open-Source Plugin', href: '#opensource' },
-      t7wired: { ok: false, badge: 'Not Supported', title: 'Wired-only model is blocked automatically', desc: 'Wired T7, T7 Pro Floral, and T7 Pro W lack 2.4G wireless hardware. Download the free check tool first to confirm safely before buying any license.', cta: 'Download Free ($0)', href: '#download' },
-      t7tri_stock: { ok: true, badge: 'Supported', title: 'Firmshift T7 Pro 1.1.0 Free Stock Recovery ($0)', desc: 'Official Controller V1.24 / Receiver V1.11 recovery is completely free with no license key required.', cta: 'Download Free ($0)', href: '#download' },
-      t7tri_other: { ok: true, badge: 'Supported', title: 'Firmshift T7 Pro Lifetime ($10 Card / $8 Direct)', desc: 'Unlocks wireless Xbox Series X|S and Xbox One play using your stock 2.4G receiver. Always run the free compatibility check first.', cta: 'Jump to Pricing', href: '#pricing' },
-      g7_xbox: { ok: true, badge: 'Supported', title: 'Firmshift G7 Pro Free ($0)', desc: 'Includes Wuchang and ZZZ wireless Xbox editions, free Xbox 360 dongle mode (48 kHz audio), Anti-Pause Lock, and bundled G7Pair 0.4.6.', cta: 'Download Free ($0)', href: '#download' },
-      g7_studio: { ok: true, badge: 'Supported', title: 'Firmshift G7 Pro Basic ($4 Card / $3 Direct)', desc: 'Unlocks full 22-button Controller Studio, multi-button combos, Dock Rainbow RGB, Home Ring battery indicator, and 2-device BT swap.', cta: 'Jump to Pricing', href: '#pricing' },
-      g7_themes: { ok: true, badge: 'Supported', title: 'Firmshift G7 Pro Everything ($18 Card / $16 Direct)', desc: 'Unlocks all 18 official shell themes, 2.4G wireless Steam Input Gyro, live 1% mod sliders, comfort presets, and .g7pack backups.', cta: 'Jump to Pricing', href: '#pricing' },
-      g7_stock: { ok: true, badge: 'Supported', title: 'Firmshift G7 Pro Plus ($12 Card / $10 Direct)', desc: 'Includes original factory stock restore (2.5.1 / 1.5.5), 4 official themes, trigger response mix, sniper shift, and everything in Basic.', cta: 'Jump to Pricing', href: '#pricing' }
-    },
-    vi: {
-      x360: { ok: true, badge: 'Hỗ trợ', title: 'USB Multi-Hub X360 v0.3.0 (Miễn phí, GPL-3.0)', desc: 'Chạy trên Xbox 360 RGH, JTAG, BadUpdate và ABadAvatar chỉ tốn 1 slot DashLaunch, kèm âm thanh USB 48 kHz.', cta: 'Xem plugin mã nguồn mở', href: '#opensource' },
-      t7wired: { ok: false, badge: 'Không hỗ trợ', title: 'Bản có dây sẽ được tự động chặn', desc: 'T7, T7 Pro Floral và T7 Pro W không có phần cứng không dây 2.4G. Tải công cụ kiểm tra miễn phí để xác nhận trước khi mua.', cta: 'Tải miễn phí ($0)', href: '#download' },
-      t7tri_stock: { ok: true, badge: 'Hỗ trợ', title: 'Firmshift T7 Pro 1.1.0 khôi phục Stock miễn phí ($0)', desc: 'Khôi phục Controller V1.24 / Receiver V1.11 hoàn toàn miễn phí, không cần key.', cta: 'Tải miễn phí ($0)', href: '#download' },
-      t7tri_other: { ok: true, badge: 'Hỗ trợ', title: 'Firmshift T7 Pro trọn đời ($10 thẻ / $8 crypto)', desc: 'Mở khóa chơi không dây Xbox Series X|S và Xbox One qua dongle 2.4G zin. Luôn chạy kiểm tra miễn phí trước khi mua.', cta: 'Xem bảng giá', href: '#pricing' },
-      g7_xbox: { ok: true, badge: 'Hỗ trợ', title: 'Firmshift G7 Pro miễn phí ($0)', desc: 'Bao gồm Wuchang/ZZZ không dây Xbox, chế độ Xbox 360 (48 kHz), khóa Anti-Pause và G7Pair 0.4.6.', cta: 'Tải miễn phí ($0)', href: '#download' },
-      g7_studio: { ok: true, badge: 'Hỗ trợ', title: 'Firmshift G7 Pro Basic ($4 thẻ / $3 crypto)', desc: 'Mở khóa Controller Studio 22 nút, combo nhiều nút, đèn Dock Rainbow RGB và đèn pin vòng Xbox.', cta: 'Xem bảng giá', href: '#pricing' },
-      g7_themes: { ok: true, badge: 'Hỗ trợ', title: 'Firmshift G7 Pro Everything ($18 thẻ / $16 crypto)', desc: 'Mở khóa đủ 18 theme vỏ chính hãng, Steam Input Gyro không dây 2.4G và thanh trượt chỉnh mod 1%.', cta: 'Xem bảng giá', href: '#pricing' },
-      g7_stock: { ok: true, badge: 'Hỗ trợ', title: 'Firmshift G7 Pro Plus ($12 thẻ / $10 crypto)', desc: 'Bao gồm về firmware Stock gốc (2.5.1 / 1.5.5), 4 theme vỏ, chỉnh cò LT/RT và toàn bộ tính năng Basic.', cta: 'Xem bảng giá', href: '#pricing' }
+      x360: {
+        ok: true, badge: 'Supported',
+        title: 'USB Multi-Hub X360 v0.3.0 (Free, GPL-3.0)',
+        desc: 'Open-source DashLaunch plugin for Xbox 360 RGH, JTAG, BadUpdate, and ABadAvatar consoles.',
+        features: [
+          'Merges 5 separate Xbox 360 plugins into 1 DashLaunch slot',
+          '48 kHz UAC1/UAC2 USB audio, 5.1 downmix, and 16 kHz mic capture',
+          'Supports up to 4 modern Xbox One / Series controllers',
+          'RAM-only operation; hold RB on boot to bypass anytime'
+        ],
+        cta: 'View Open-Source Plugin', href: '#opensource'
+      },
+      t7wired: {
+        ok: false, badge: 'Not Supported',
+        title: 'Wired-only model is blocked automatically',
+        desc: 'Wired T7, T7 Pro Floral, and T7 Pro W lack 2.4G wireless hardware.',
+        features: [
+          'Free pre-check detects your exact USB model safely',
+          'Automatically blocks checkout on unsupported wired-only units',
+          'No license purchase required to verify compatibility'
+        ],
+        cta: 'Download Free ($0)', href: '#download'
+      },
+      t7tri_stock: {
+        ok: true, badge: 'Supported',
+        title: 'Firmshift T7 Pro 1.1.0 Stock Recovery ($0)',
+        desc: 'Original factory recovery for Tri-Mode T7 Pro requires no license key.',
+        features: [
+          'Restores official Controller V1.24 and Receiver V1.11',
+          'Safe hardware pre-check runs before any write',
+          'Always free for troubleshooting or warranty preparation'
+        ],
+        cta: 'Download Free ($0)', href: '#download'
+      },
+      t7tri_other: {
+        ok: true, badge: 'Supported',
+        title: 'Firmshift T7 Pro Lifetime ($10 Card / $8 Direct)',
+        desc: 'Unlocks wireless Xbox play on your stock 2.4G receiver after the free hardware check.',
+        features: [
+          'Wireless Xbox Series X|S and Xbox One via stock 2.4G dongle',
+          'Keep original RetroGreen appearance or pick White Sugar',
+          '1-click factory stock recovery for warranty or resale',
+          'Free PC transfer support on hardware change'
+        ],
+        cta: 'Jump to Pricing', href: '#pricing'
+      },
+      g7_xbox: {
+        ok: true, badge: 'Supported',
+        title: 'Firmshift G7 Pro Free ($0)',
+        desc: 'Core wireless editions and Xbox 360 dongle mode are free forever.',
+        features: [
+          'Wuchang and ZZZ wireless Xbox editions (Track 1 and Track 2)',
+          'Free Xbox 360 wireless dongle mode (v6.20, 48 kHz audio + mic)',
+          'Anti-Pause Tournament Lock (M + R3 1s)',
+          '7-minute free demo for Dock RGB, battery ring, and BT swap',
+          'Bundled G7Pair 0.4.6 Free and Studio preview'
+        ],
+        cta: 'Download Free ($0)', href: '#download'
+      },
+      g7_btfix: {
+        ok: true, badge: 'Supported',
+        title: 'Fix 2.5.5+ Bluetooth XInput: Track 2 + Basic ($4 Card / $3 Direct)',
+        desc: 'Official 2.5.5 / 5.4.4 / 6.3.9 locked Bluetooth to Android DInput. 2-Device BT Quick Swap restores PC BT XInput (preview 7 min free, permanent in Basic).',
+        features: [
+          'Hold M + B (1s) for PC Bluetooth XInput on 2.5.5 / 5.4.4 / 6.3.9',
+          'Hold M + A (1s) for Android Bluetooth DInput anytime',
+          'Keeps Track 2 1000Hz XInputHID and wireless RF stability fixes',
+          'Also includes 22-button Controller Studio, Dock Rainbow RGB, and battery %',
+          'Or use Free ($0) Track 1 Classic if you also want Xbox 360 Mode'
+        ],
+        cta: 'Jump to Pricing', href: '#pricing'
+      },
+      g7_studio: {
+        ok: true, badge: 'Supported',
+        title: 'Firmshift G7 Pro Basic ($4 Card / $3 Direct)',
+        desc: 'Unlocks full onboard customization, RGB lighting, and 2.5.5+ Bluetooth XInput restore.',
+        features: [
+          'Full 22-button Controller Studio (incl. back buttons L4-R5)',
+          'Multi-button combos, turbo (up to 30/s), and 0m mic no-sleep',
+          'Dock Rainbow RGB and Home Ring battery % indicator',
+          '2-Device BT Quick Swap (restores PC BT XInput on 2.5.5+ via M + B)',
+          '1 official shell theme and everything in Free'
+        ],
+        cta: 'Jump to Pricing', href: '#pricing'
+      },
+      g7_stock: {
+        ok: true, badge: 'Supported',
+        title: 'Firmshift G7 Pro Plus ($12 Card / $10 Direct)',
+        desc: 'Adds factory stock restore, wired/BT Steam Gyro, and trigger response controls.',
+        features: [
+          'Original factory stock restore (2.5.1 / 2.5.5) for warranty or resale',
+          'Wired and Bluetooth Steam Input (Gyro + L4-R5)',
+          'LT/RT recoil feedback mix and sniper slowdown % at flash time',
+          '4 official shell themes',
+          'Includes everything in Free and Basic'
+        ],
+        cta: 'Jump to Pricing', href: '#pricing'
+      },
+      g7_themes: {
+        ok: true, badge: 'Supported',
+        title: 'Firmshift G7 Pro Everything ($18 Card / $16 Direct)',
+        desc: 'Unlocks every theme, wireless 2.4G Steam Gyro, and live 1% tuning sliders.',
+        features: [
+          'All 18 official G7 Pro shell themes',
+          '2.4G wireless Steam Input (Gyro + L4-R5) without cables',
+          '2 custom direct-button sniper / fast-turn slots (up to 150%)',
+          'Live 1% mod sliders without reflashing',
+          '1-click comfort presets, .g7pack backups, and everything in Plus'
+        ],
+        cta: 'Jump to Pricing', href: '#pricing'
+      }
     },
     ru: {
-      x360: { ok: true, badge: 'Поддерживается', title: 'USB Multi-Hub X360 v0.3.0 (Бесплатно, GPL-3.0)', desc: 'Работает на Xbox 360 RGH, JTAG, BadUpdate и ABadAvatar в 1 слоте DashLaunch с аудио USB 48 кГц.', cta: 'Открыть проект GitHub', href: '#opensource' },
-      t7wired: { ok: false, badge: 'Не поддерживается', title: 'Проводная версия блокируется автоматически', desc: 'У проводных T7, T7 Pro Floral и T7 Pro W нет модуля 2.4G. Сначала запустите бесплатную проверку.', cta: 'Скачать бесплатно ($0)', href: '#download' },
-      t7tri_stock: { ok: true, badge: 'Поддерживается', title: 'Firmshift T7 Pro 1.1.0 сброс на сток ($0)', desc: 'Официальное восстановление V1.24 / V1.11 полностью бесплатно, без ключа.', cta: 'Скачать бесплатно ($0)', href: '#download' },
-      t7tri_other: { ok: true, badge: 'Поддерживается', title: 'Firmshift T7 Pro Lifetime ($10 карта / $8 крипто)', desc: 'Открывает беспроводную игру на Xbox Series X|S и Xbox One через штатный донгл 2.4G.', cta: 'К ценам', href: '#pricing' },
-      g7_xbox: { ok: true, badge: 'Поддерживается', title: 'Firmshift G7 Pro Free ($0)', desc: 'Включает Wuchang и ZZZ, режим Xbox 360 (48 кГц), Anti-Pause Lock и G7Pair 0.4.6.', cta: 'Скачать бесплатно ($0)', href: '#download' },
-      g7_studio: { ok: true, badge: 'Поддерживается', title: 'Firmshift G7 Pro Basic ($4 карта / $3 крипто)', desc: 'Открывает Controller Studio на 22 кнопки, комбо, Dock Rainbow RGB и индикатор батареи.', cta: 'К ценам', href: '#pricing' },
-      g7_themes: { ok: true, badge: 'Поддерживается', title: 'Firmshift G7 Pro Everything ($18 карта / $16 крипто)', desc: 'Все 18 официальных тем, Steam Input Gyro по 2.4G, слайдеры 1% и бэкапы .g7pack.', cta: 'К ценам', href: '#pricing' },
-      g7_stock: { ok: true, badge: 'Поддерживается', title: 'Firmshift G7 Pro Plus ($12 карта / $10 крипто)', desc: 'Возврат на сток (2.5.1 / 1.5.5), 4 темы, настройка курков и все функции Basic.', cta: 'К ценам', href: '#pricing' }
+      x360: {
+        ok: true, badge: 'Поддерживается',
+        title: 'USB Multi-Hub X360 v0.3.0 (Бесплатно, GPL-3.0)',
+        desc: 'Открытый плагин DashLaunch для Xbox 360 RGH, JTAG, BadUpdate и ABadAvatar.',
+        features: [
+          'Объединяет 5 плагинов Xbox 360 в 1 слот DashLaunch',
+          'USB аудио 48 кГц, микс 5.1 и микрофон 16 кГц',
+          'До 4 современных геймпадов Xbox One / Series',
+          'Работает только в RAM; зажмите RB при старте для обхода'
+        ],
+        cta: 'Открыть проект GitHub', href: '#opensource'
+      },
+      t7wired: {
+        ok: false, badge: 'Не поддерживается',
+        title: 'Проводная версия блокируется автоматически',
+        desc: 'У проводных T7, T7 Pro Floral и T7 Pro W нет модуля 2.4G.',
+        features: [
+          'Бесплатная проверка безопасно определяет модель USB',
+          'Автоматически блокирует оплату для проводных версий',
+          'Ключ не нужен для проверки совместимости'
+        ],
+        cta: 'Скачать бесплатно ($0)', href: '#download'
+      },
+      t7tri_stock: {
+        ok: true, badge: 'Поддерживается',
+        title: 'Firmshift T7 Pro 1.1.0 сброс на сток ($0)',
+        desc: 'Восстановление заводской прошивки T7 Pro Tri-Mode бесплатно без ключа.',
+        features: [
+          'Официальные Controller V1.24 и Receiver V1.11',
+          'Безопасная проверка железа перед записью',
+          'Всегда бесплатно для диагностики и гарантии'
+        ],
+        cta: 'Скачать бесплатно ($0)', href: '#download'
+      },
+      t7tri_other: {
+        ok: true, badge: 'Поддерживается',
+        title: 'Firmshift T7 Pro Lifetime ($10 карта / $8 крипто)',
+        desc: 'Открывает беспроводной Xbox через штатный донгл 2.4G после бесплатной проверки.',
+        features: [
+          'Беспроводная игра на Xbox Series X|S и Xbox One',
+          'Сохраняет облик RetroGreen или тема White Sugar',
+          'Возврат на сток в 1 клик для гарантии или продажи',
+          'Бесплатный перенос ключа на новый ПК'
+        ],
+        cta: 'К ценам', href: '#pricing'
+      },
+      g7_xbox: {
+        ok: true, badge: 'Поддерживается',
+        title: 'Firmshift G7 Pro Free ($0)',
+        desc: 'Базовые беспроводные версии и режим Xbox 360 бесплатны навсегда.',
+        features: [
+          'Wuchang и ZZZ для Xbox (Track 1 и Track 2)',
+          'Бесплатный режим Xbox 360 (v6.20, 48 кГц аудио + мик)',
+          'Anti-Pause Lock (M + R3 1 с)',
+          'Демо 7 минут для Dock RGB, батареи и BT Quick Swap',
+          'Встроенный G7Pair 0.4.6 Free и превью Studio'
+        ],
+        cta: 'Скачать бесплатно ($0)', href: '#download'
+      },
+      g7_btfix: {
+        ok: true, badge: 'Поддерживается',
+        title: 'Вернуть BT XInput на 2.5.5+: Track 2 + Basic ($4 / $3)',
+        desc: 'В 2.5.5 / 5.4.4 / 6.3.9 Bluetooth залочен в Android DInput. Quick Swap возвращает PC BT XInput (демо 7 мин бесплатно, навсегда в Basic).',
+        features: [
+          'M + B (1 с) для PC Bluetooth XInput на 2.5.5 / 5.4.4 / 6.3.9',
+          'M + A (1 с) для Android Bluetooth DInput в любой момент',
+          'Сохраняет 1000 Гц XInputHID и фиксы RF на Track 2',
+          'Также включает Studio 22 кнопки, Dock Rainbow RGB и батарею %',
+          'Либо Free ($0) Track 1 Classic для режима Xbox 360'
+        ],
+        cta: 'К ценам', href: '#pricing'
+      },
+      g7_studio: {
+        ok: true, badge: 'Поддерживается',
+        title: 'Firmshift G7 Pro Basic ($4 карта / $3 крипто)',
+        desc: 'Открывает полную студию, RGB и возврат PC BT XInput на 2.5.5+.',
+        features: [
+          'Полный Controller Studio (22 кнопки, включая L4-R5)',
+          'Комбо, турбо (до 30/с) и режим 0m no-sleep для мика',
+          'Dock Rainbow RGB и индикатор батареи на кольце Home',
+          '2-Device BT Quick Swap (возврат PC BT XInput на 2.5.5+ через M + B)',
+          '1 официальная тема корпуса и все из Free'
+        ],
+        cta: 'К ценам', href: '#pricing'
+      },
+      g7_stock: {
+        ok: true, badge: 'Поддерживается',
+        title: 'Firmshift G7 Pro Plus ($12 карта / $10 крипто)',
+        desc: 'Добавляет возврат стока, Steam Gyro по кабелю/BT и настройку курков.',
+        features: [
+          'Официальный сток (2.5.1 / 2.5.5) для гарантии или продажи',
+          'Steam Input по кабелю и BT (Gyro + L4-R5)',
+          'Отдача курков LT/RT и замедление снайпера % при прошивке',
+          '4 официальные темы корпуса',
+          'Включает все из Free и Basic'
+        ],
+        cta: 'К ценам', href: '#pricing'
+      },
+      g7_themes: {
+        ok: true, badge: 'Поддерживается',
+        title: 'Firmshift G7 Pro Everything ($18 карта / $16 крипто)',
+        desc: 'Все темы, беспроводной гироскоп 2.4G и живые слайдеры 1%.',
+        features: [
+          'Все 18 официальных тем корпуса G7 Pro',
+          'Беспроводной Steam Input 2.4G (Gyro + L4-R5)',
+          '2 пользовательских слота снайпера / быстрого поворота (до 150%)',
+          'Живые слайдеры 1% без перепрошивки',
+          'Пресеты комфорта, бэкапы .g7pack и все из Plus'
+        ],
+        cta: 'К ценам', href: '#pricing'
+      }
+    },
+    es: {
+      x360: {
+        ok: true, badge: 'Compatible',
+        title: 'USB Multi-Hub X360 v0.3.0 (Gratis, GPL-3.0)',
+        desc: 'Plugin DashLaunch de codigo abierto para Xbox 360 RGH, JTAG, BadUpdate y ABadAvatar.',
+        features: [
+          'Combina 5 plugins en 1 solo slot de DashLaunch',
+          'Audio USB 48 kHz, mezcla 5.1 y microfono 16 kHz',
+          'Hasta 4 mandos modernos Xbox One / Series',
+          'Solo en RAM; manten RB al encender para omitir'
+        ],
+        cta: 'Ver plugin Open Source', href: '#opensource'
+      },
+      t7wired: {
+        ok: false, badge: 'No compatible',
+        title: 'Modelo con cable bloqueado automaticamente',
+        desc: 'T7, T7 Pro Floral y T7 Pro W no incluyen hardware 2.4G.',
+        features: [
+          'El chequeo gratuito detecta tu modelo USB exacto',
+          'Bloquea automaticamente compras incompatibles',
+          'No necesitas licencia para comprobar compatibilidad'
+        ],
+        cta: 'Descargar Gratis ($0)', href: '#download'
+      },
+      t7tri_stock: {
+        ok: true, badge: 'Compatible',
+        title: 'Firmshift T7 Pro 1.1.0 Recuperacion Stock ($0)',
+        desc: 'Recuperacion oficial de fabrica gratis sin clave de licencia.',
+        features: [
+          'Restaura Controller V1.24 y Receiver V1.11 oficiales',
+          'Verificacion previa segura antes de escribir',
+          'Siempre gratis para soporte o garantia'
+        ],
+        cta: 'Descargar Gratis ($0)', href: '#download'
+      },
+      t7tri_other: {
+        ok: true, badge: 'Compatible',
+        title: 'Firmshift T7 Pro Lifetime ($10 tarjeta / $8 crypto)',
+        desc: 'Desbloquea Xbox inalambrico con tu dongle 2.4G original.',
+        features: [
+          'Juego inalambrico en Xbox Series X|S y Xbox One',
+          'Mantiene identidad RetroGreen o tema White Sugar',
+          'Vuelve a stock en 1 clic para garantia o reventa',
+          'Transferencia gratuita al cambiar de PC'
+        ],
+        cta: 'Ir a Precios', href: '#pricing'
+      },
+      g7_xbox: {
+        ok: true, badge: 'Compatible',
+        title: 'Firmshift G7 Pro Free ($0)',
+        desc: 'Ediciones inalambricas y modo Xbox 360 gratis para siempre.',
+        features: [
+          'Ediciones Wuchang y ZZZ (Track 1 y Track 2)',
+          'Modo Xbox 360 gratis (v6.20, audio 48 kHz + mic)',
+          'Anti-Pause Lock (M + R3 1s)',
+          'Demo gratis de 7 min para Dock RGB, bateria y BT swap',
+          'Incluye G7Pair 0.4.6 Free y vista previa de Studio'
+        ],
+        cta: 'Descargar Gratis ($0)', href: '#download'
+      },
+      g7_btfix: {
+        ok: true, badge: 'Compatible',
+        title: 'Recuperar BT XInput en 2.5.5+: Track 2 + Basic ($4 / $3)',
+        desc: 'El firmware 2.5.5 / 5.4.4 / 6.3.9 bloqueo Bluetooth en DInput. BT Quick Swap restaura PC BT XInput (demo 7 min gratis, permanente en Basic).',
+        features: [
+          'Manten M + B (1s) para PC Bluetooth XInput en 2.5.5 / 5.4.4 / 6.3.9',
+          'Manten M + A (1s) para Android Bluetooth DInput',
+          'Conserva 1000Hz XInputHID y arreglos RF de Track 2',
+          'Incluye Studio de 22 botones, Dock Rainbow RGB y bateria %',
+          'O usa Track 1 Classic gratis si quieres modo Xbox 360'
+        ],
+        cta: 'Ir a Precios', href: '#pricing'
+      },
+      g7_studio: {
+        ok: true, badge: 'Compatible',
+        title: 'Firmshift G7 Pro Basic ($4 tarjeta / $3 crypto)',
+        desc: 'Desbloquea Studio completo, RGB y BT XInput en 2.5.5+.',
+        features: [
+          'Controller Studio completo (22 botones incl. L4-R5)',
+          'Combos, turbo (hasta 30/s) y micro sin reposo 0m',
+          'Dock Rainbow RGB e indicador de bateria en Home Ring',
+          '2-Device BT Quick Swap (restaura PC BT XInput con M + B)',
+          '1 tema oficial y todo lo de Free'
+        ],
+        cta: 'Ir a Precios', href: '#pricing'
+      },
+      g7_stock: {
+        ok: true, badge: 'Compatible',
+        title: 'Firmshift G7 Pro Plus ($12 tarjeta / $10 crypto)',
+        desc: 'Anade restauracion stock, Steam Gyro por cable/BT y control de gatillos.',
+        features: [
+          'Restauracion stock original (2.5.1 / 2.5.5) para garantia',
+          'Steam Input por cable y BT (Gyro + L4-R5)',
+          'Vibracion LT/RT y modo sniper % al flashear',
+          '4 temas oficiales',
+          'Incluye todo lo de Free y Basic'
+        ],
+        cta: 'Ir a Precios', href: '#pricing'
+      },
+      g7_themes: {
+        ok: true, badge: 'Compatible',
+        title: 'Firmshift G7 Pro Everything ($18 tarjeta / $16 crypto)',
+        desc: 'Todos los temas, gyro 2.4G y deslizadores en vivo al 1%.',
+        features: [
+          'Los 18 temas oficiales de G7 Pro',
+          'Steam Input inalambrico 2.4G (Gyro + L4-R5)',
+          '2 ranuras directas sniper / giro rapido (hasta 150%)',
+          'Sliders en vivo 1% sin reflashear',
+          'Presets de confort, copias .g7pack y todo lo de Plus'
+        ],
+        cta: 'Ir a Precios', href: '#pricing'
+      }
+    },
+    pt: {
+      x360: {
+        ok: true, badge: 'Compativel',
+        title: 'USB Multi-Hub X360 v0.3.0 (Gratis, GPL-3.0)',
+        desc: 'Plugin DashLaunch open-source para Xbox 360 RGH, JTAG, BadUpdate e ABadAvatar.',
+        features: [
+          'Une 5 plugins em 1 slot do DashLaunch',
+          'Audio USB 48 kHz, mix 5.1 e mic 16 kHz',
+          'Ate 4 controles Xbox One / Series',
+          'Somente em RAM; segure RB ao ligar para pular'
+        ],
+        cta: 'Ver plugin Open Source', href: '#opensource'
+      },
+      t7wired: {
+        ok: false, badge: 'Nao compativel',
+        title: 'Modelo com fio bloqueado automaticamente',
+        desc: 'T7, T7 Pro Floral e T7 Pro W nao possuem hardware 2.4G.',
+        features: [
+          'Teste gratis identifica o modelo USB exato',
+          'Bloqueia automaticamente compra incompativel',
+          'Sem necessidade de licenca para testar'
+        ],
+        cta: 'Baixar Gratis ($0)', href: '#download'
+      },
+      t7tri_stock: {
+        ok: true, badge: 'Compativel',
+        title: 'Firmshift T7 Pro 1.1.0 Recuperacao Stock ($0)',
+        desc: 'Recuperacao oficial de fabrica gratis sem chave.',
+        features: [
+          'Restaura Controller V1.24 e Receiver V1.11 oficiais',
+          'Checagem segura antes de gravar',
+          'Sempre gratis para garantia ou suporte'
+        ],
+        cta: 'Baixar Gratis ($0)', href: '#download'
+      },
+      t7tri_other: {
+        ok: true, badge: 'Compativel',
+        title: 'Firmshift T7 Pro Lifetime ($10 cartao / $8 crypto)',
+        desc: 'Desbloqueia Xbox sem fio usando o dongle 2.4G original.',
+        features: [
+          'Xbox Series X|S e Xbox One sem fio',
+          'Mantem RetroGreen ou escolhe White Sugar',
+          'Volta ao stock em 1 clique para garantia',
+          'Transferencia gratis ao trocar de PC'
+        ],
+        cta: 'Ir para Precos', href: '#pricing'
+      },
+      g7_xbox: {
+        ok: true, badge: 'Compativel',
+        title: 'Firmshift G7 Pro Free ($0)',
+        desc: 'Edicoes sem fio e modo Xbox 360 gratis para sempre.',
+        features: [
+          'Edicoes Wuchang e ZZZ (Track 1 e Track 2)',
+          'Modo Xbox 360 gratis (v6.20, audio 48 kHz + mic)',
+          'Anti-Pause Lock (M + R3 1s)',
+          'Demo gratis 7 min de Dock RGB, bateria e BT swap',
+          'G7Pair 0.4.6 Free e previa do Studio'
+        ],
+        cta: 'Baixar Gratis ($0)', href: '#download'
+      },
+      g7_btfix: {
+        ok: true, badge: 'Compativel',
+        title: 'Recuperar BT XInput no 2.5.5+: Track 2 + Basic ($4 / $3)',
+        desc: 'O firmware 2.5.5 / 5.4.4 / 6.3.9 travou o Bluetooth em DInput. BT Quick Swap restaura PC BT XInput (demo 7 min gratis, fixo no Basic).',
+        features: [
+          'Segure M + B (1s) para PC Bluetooth XInput no 2.5.5 / 5.4.4 / 6.3.9',
+          'Segure M + A (1s) para Android Bluetooth DInput',
+          'Mantem 1000Hz XInputHID e correcoes RF do Track 2',
+          'Inclui Studio de 22 botoes, Dock Rainbow RGB e bateria %',
+          'Ou use Track 1 Classic gratis para modo Xbox 360'
+        ],
+        cta: 'Ir para Precos', href: '#pricing'
+      },
+      g7_studio: {
+        ok: true, badge: 'Compativel',
+        title: 'Firmshift G7 Pro Basic ($4 cartao / $3 crypto)',
+        desc: 'Desbloqueia Studio completo, RGB e BT XInput no 2.5.5+.',
+        features: [
+          'Controller Studio completo (22 botoes incl. L4-R5)',
+          'Combos, turbo (ate 30/s) e mic sem repouso 0m',
+          'Dock Rainbow RGB e bateria % no Home Ring',
+          '2-Device BT Quick Swap (PC BT XInput no 2.5.5+ via M + B)',
+          '1 tema oficial e tudo do Free'
+        ],
+        cta: 'Ir para Precos', href: '#pricing'
+      },
+      g7_stock: {
+        ok: true, badge: 'Compativel',
+        title: 'Firmshift G7 Pro Plus ($12 cartao / $10 crypto)',
+        desc: 'Adiciona restauracao stock, Steam Gyro cabo/BT e gatilhos.',
+        features: [
+          'Restauracao stock original (2.5.1 / 2.5.5) para garantia',
+          'Steam Input cabo e BT (Gyro + L4-R5)',
+          'Feedback LT/RT e sniper % no flash',
+          '4 temas oficiais',
+          'Inclui tudo do Free e Basic'
+        ],
+        cta: 'Ir para Precos', href: '#pricing'
+      },
+      g7_themes: {
+        ok: true, badge: 'Compativel',
+        title: 'Firmshift G7 Pro Everything ($18 cartao / $16 crypto)',
+        desc: 'Todos os temas, gyro 2.4G e sliders ao vivo 1%.',
+        features: [
+          'Todos os 18 temas oficiais do G7 Pro',
+          'Steam Input sem fio 2.4G (Gyro + L4-R5)',
+          '2 slots sniper / giro rapido (ate 150%)',
+          'Sliders ao vivo 1% sem regravar',
+          'Presets, backups .g7pack e tudo do Plus'
+        ],
+        cta: 'Ir para Precos', href: '#pricing'
+      }
+    },
+    it: {
+      x360: {
+        ok: true, badge: 'Supportato',
+        title: 'USB Multi-Hub X360 v0.3.0 (Gratis, GPL-3.0)',
+        desc: 'Plugin DashLaunch open-source per Xbox 360 RGH, JTAG, BadUpdate e ABadAvatar.',
+        features: [
+          'Unisce 5 plugin in 1 solo slot DashLaunch',
+          'Audio USB 48 kHz, mix 5.1 e mic 16 kHz',
+          'Fino a 4 controller Xbox One / Series',
+          'Solo in RAM; tieni RB all avvio per saltare'
+        ],
+        cta: 'Vedi plugin Open Source', href: '#opensource'
+      },
+      t7wired: {
+        ok: false, badge: 'Non supportato',
+        title: 'Modello cablato bloccato automaticamente',
+        desc: 'T7, T7 Pro Floral e T7 Pro W non hanno hardware 2.4G.',
+        features: [
+          'Il test gratuito rileva il modello USB esatto',
+          'Blocca automaticamente acquisti non compatibili',
+          'Nessuna licenza richiesta per il controllo'
+        ],
+        cta: 'Scarica Gratis ($0)', href: '#download'
+      },
+      t7tri_stock: {
+        ok: true, badge: 'Supportato',
+        title: 'Firmshift T7 Pro 1.1.0 Ripristino Stock ($0)',
+        desc: 'Ripristino ufficiale di fabbrica gratuito senza chiave.',
+        features: [
+          'Ripristina Controller V1.24 e Receiver V1.11 ufficiali',
+          'Controllo hardware sicuro prima della scrittura',
+          'Sempre gratis per garanzia o supporto'
+        ],
+        cta: 'Scarica Gratis ($0)', href: '#download'
+      },
+      t7tri_other: {
+        ok: true, badge: 'Supportato',
+        title: 'Firmshift T7 Pro Lifetime ($10 carta / $8 crypto)',
+        desc: 'Sblocca Xbox wireless usando il dongle 2.4G originale.',
+        features: [
+          'Xbox Series X|S e Xbox One wireless',
+          'Mantiene RetroGreen o sceglie White Sugar',
+          'Ripristino stock in 1 clic per garanzia',
+          'Trasferimento gratis su nuovo PC'
+        ],
+        cta: 'Vai ai Prezzi', href: '#pricing'
+      },
+      g7_xbox: {
+        ok: true, badge: 'Supportato',
+        title: 'Firmshift G7 Pro Free ($0)',
+        desc: 'Edizioni wireless e modalita Xbox 360 gratis per sempre.',
+        features: [
+          'Edizioni Wuchang e ZZZ (Track 1 e Track 2)',
+          'Modalita Xbox 360 gratis (v6.20, audio 48 kHz + mic)',
+          'Anti-Pause Lock (M + R3 1s)',
+          'Demo gratis 7 min per Dock RGB, batteria e BT swap',
+          'G7Pair 0.4.6 Free e anteprima Studio'
+        ],
+        cta: 'Scarica Gratis ($0)', href: '#download'
+      },
+      g7_btfix: {
+        ok: true, badge: 'Supportato',
+        title: 'Ripristina BT XInput su 2.5.5+: Track 2 + Basic ($4 / $3)',
+        desc: 'Il firmware 2.5.5 / 5.4.4 / 6.3.9 ha bloccato il Bluetooth su DInput. BT Quick Swap ripristina PC BT XInput (demo 7 min gratis, fisso in Basic).',
+        features: [
+          'Tieni M + B (1s) per PC Bluetooth XInput su 2.5.5 / 5.4.4 / 6.3.9',
+          'Tieni M + A (1s) per Android Bluetooth DInput',
+          'Mantiene 1000Hz XInputHID e fix RF di Track 2',
+          'Include Studio 22 tasti, Dock Rainbow RGB e batteria %',
+          'Oppure usa Track 1 Classic gratis per Xbox 360'
+        ],
+        cta: 'Vai ai Prezzi', href: '#pricing'
+      },
+      g7_studio: {
+        ok: true, badge: 'Supportato',
+        title: 'Firmshift G7 Pro Basic ($4 carta / $3 crypto)',
+        desc: 'Sblocca Studio completo, RGB e BT XInput su 2.5.5+.',
+        features: [
+          'Controller Studio completo (22 tasti incl. L4-R5)',
+          'Combo, turbo (fino a 30/s) e mic senza sleep 0m',
+          'Dock Rainbow RGB e batteria % su Home Ring',
+          '2-Device BT Quick Swap (PC BT XInput su 2.5.5+ con M + B)',
+          '1 tema ufficiale e tutto in Free'
+        ],
+        cta: 'Vai ai Prezzi', href: '#pricing'
+      },
+      g7_stock: {
+        ok: true, badge: 'Supportato',
+        title: 'Firmshift G7 Pro Plus ($12 carta / $10 crypto)',
+        desc: 'Aggiunge ripristino stock, Steam Gyro cavo/BT e grilletti.',
+        features: [
+          'Ripristino stock originale (2.5.1 / 2.5.5) per garanzia',
+          'Steam Input cavo e BT (Gyro + L4-R5)',
+          'Feedback LT/RT e sniper % in fase di flash',
+          '4 temi ufficiali',
+          'Include tutto in Free e Basic'
+        ],
+        cta: 'Vai ai Prezzi', href: '#pricing'
+      },
+      g7_themes: {
+        ok: true, badge: 'Supportato',
+        title: 'Firmshift G7 Pro Everything ($18 carta / $16 crypto)',
+        desc: 'Tutti i temi, gyro 2.4G e slider live 1%.',
+        features: [
+          'Tutti i 18 temi ufficiali di G7 Pro',
+          'Steam Input wireless 2.4G (Gyro + L4-R5)',
+          '2 slot sniper / rotazione rapida (fino a 150%)',
+          'Slider live 1% senza riflashare',
+          'Preset comfort, backup .g7pack e tutto in Plus'
+        ],
+        cta: 'Vai ai Prezzi', href: '#pricing'
+      }
     }
   };
 
@@ -98,12 +634,20 @@
 
     var lang = window.FirmshiftI18n ? window.FirmshiftI18n.getLang() : 'en';
     var pack = VERDICTS[lang] || VERDICTS.en;
-    var v = pack[key];
+    var v = pack[key] || pack.g7_xbox;
 
     finderVerdict.classList.toggle('is-warn', !v.ok);
     finderBadge.textContent = v.ok ? tr('finder.status.ok', v.badge) : tr('finder.status.warn', v.badge);
     finderHeading.textContent = v.title;
     finderDesc.textContent = v.desc;
+    if (finderList) {
+      while (finderList.firstChild) finderList.removeChild(finderList.firstChild);
+      (v.features || []).forEach(function (item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        finderList.appendChild(li);
+      });
+    }
     finderCta.textContent = v.cta;
     finderCta.setAttribute('href', v.href);
   }

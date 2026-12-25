@@ -1342,6 +1342,19 @@ th {
   color: var(--muted);
 }
 
+.finder-features {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  display: grid;
+  gap: 5px;
+}
+
+.finder-features li {
+  line-height: 1.45;
+}
+
 /* Screenshots Gallery */
 .gallery-grid {
   display: grid;
