@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Firmshift | Windows Utility for GameSir G7 Pro &amp; T7 Pro</title>
   <meta name="description" content="Windows desktop utility for GameSir G7 Pro and T7 Pro (Tri-Mode) controllers, plus open-source USB Multi-Hub X360 for Xbox 360.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FirmshiftLabs">
+  <meta property="og:title" content="Firmshift | Windows Utility for GameSir G7 Pro &amp; T7 Pro">
+  <meta property="og:description" content="Onboard profile studio, official firmware manager, live web gamepad tester, and open-source USB Multi-Hub X360.">
+  <meta property="og:url" content="https://firmshiftlabs.com/">
+  <meta property="og:image" content="https://firmshiftlabs.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
@@ -31,13 +39,21 @@
         <span class="brand-tag">by FirmshiftLabs</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#direct-crypto">Direct Crypto</a>
-        <a href="#opensource">Open Source</a>
-        <a href="#download">Download</a>
-        <a href="#faq">FAQ</a>
-        <a href="mailto:support@firmshiftlabs.com">Support</a>
+        <a href="#finder" data-i18n="nav.finder">Finder</a>
+        <a href="#gallery" data-i18n="nav.gallery">Screenshots</a>
+        <a href="#tester" data-i18n="nav.tester">Tester</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#opensource" data-i18n="nav.opensource">Open Source</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <select class="lang-select" id="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="vi">VI</option>
+          <option value="ru">RU</option>
+          <option value="es">ES</option>
+          <option value="pt">PT</option>
+          <option value="it">IT</option>
+        </select>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light or dark mode">
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
@@ -55,36 +71,36 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>Onboard profile studio and firmware utility for GameSir G7 Pro and T7 Pro.</h1>
-          <p class="lead">Manage official GameSir firmware editions, wireless Xbox compatibility, Xbox 360 dongle mode, Dock RGB lighting, and comfort profiles for offline, co-op, and simulation play in one local Windows application.</p>
+          <h1 data-i18n="hero.title">Onboard profile studio and firmware utility for GameSir G7 Pro and T7 Pro.</h1>
+          <p class="lead" data-i18n="hero.lead">Manage official GameSir firmware editions, wireless Xbox compatibility, Xbox 360 dongle mode, Dock RGB lighting, and comfort profiles for offline, co-op, and simulation play in one local Windows application.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/FirmshiftLabs/Firmshift/releases/latest">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
               </svg>
-              Download Free ($0)
+              <span data-i18n="hero.dl">Download Free ($0)</span>
             </a>
-            <a class="btn btn-secondary" href="#pricing">View Licenses</a>
+            <a class="btn btn-secondary" href="#pricing" data-i18n="hero.licenses">View Licenses</a>
           </div>
           <div class="meta-strip">
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
-              Windows 10 / 11 (64-bit)
+              <span data-i18n="hero.meta1">Windows 10 / 11 (64-bit)</span>
             </span>
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-              EN, RU, ES-MX, PT-BR, IT
+              <span data-i18n="hero.meta2">EN, VI, RU, ES, PT, IT</span>
             </span>
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.5 8 8 8s8-3 8-8V7l-8-4Z"></path><path d="m9 12 2 2 4-4"></path></svg>
-              Local runtime, zero telemetry
+              <span data-i18n="hero.meta3">Local runtime, zero telemetry</span>
             </span>
           </div>
         </div>
 
         <aside class="workbench" aria-label="FirmshiftLabs tools overview">
           <div class="workbench-bar">
-            <span>At a Glance</span>
+            <span data-i18n="wb.title">At a Glance</span>
             <div class="workbench-tabs" role="tablist" aria-label="Tools">
               <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb="g7">G7 Pro</button>
               <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="t7">T7 Pro</button>
@@ -205,7 +221,48 @@
       </div>
     </section>
 
-    <section id="features" class="section">
+    <section id="finder" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="finder.title">Compatibility &amp; Tier Finder</h2>
+            <p class="section-sub" data-i18n="finder.sub">Pick your controller and goal to see which tool and tier you need before downloading.</p>
+          </div>
+        </div>
+        <div class="finder-card">
+          <div>
+            <div class="finder-group">
+              <span class="finder-label" data-i18n="finder.q1">1. Select your controller</span>
+              <div class="finder-pills" role="group" aria-label="Controller model">
+                <button class="finder-pill active" type="button" data-finder-pad="g7" data-i18n="finder.pad.g7">GameSir G7 Pro</button>
+                <button class="finder-pill" type="button" data-finder-pad="t7tri" data-i18n="finder.pad.t7tri">T7 Pro (Tri-Mode)</button>
+                <button class="finder-pill" type="button" data-finder-pad="t7wired" data-i18n="finder.pad.t7wired">T7 / T7 Pro Floral (Wired)</button>
+                <button class="finder-pill" type="button" data-finder-pad="x360" data-i18n="finder.pad.x360">Xbox 360 RGH / BadUpdate</button>
+              </div>
+            </div>
+            <div class="finder-group">
+              <span class="finder-label" data-i18n="finder.q2">2. What do you want to do?</span>
+              <div class="finder-pills" role="group" aria-label="Goal">
+                <button class="finder-pill active" type="button" data-finder-goal="xbox" data-i18n="finder.goal.xbox">Wireless Xbox / Xbox 360</button>
+                <button class="finder-pill" type="button" data-finder-goal="studio" data-i18n="finder.goal.studio">Studio, RGB &amp; Back Buttons</button>
+                <button class="finder-pill" type="button" data-finder-goal="themes" data-i18n="finder.goal.themes">18 Themes &amp; Wireless Gyro</button>
+                <button class="finder-pill" type="button" data-finder-goal="stock" data-i18n="finder.goal.stock">Restore Factory Stock</button>
+              </div>
+            </div>
+          </div>
+          <div class="finder-verdict" id="finder-verdict" aria-live="polite">
+            <div>
+              <span class="finder-badge" id="finder-badge">Supported</span>
+              <h3 id="finder-heading">Firmshift G7 Pro Free ($0)</h3>
+              <p id="finder-desc">Includes Wuchang and ZZZ wireless Xbox editions, free Xbox 360 dongle mode (48 kHz audio), Anti-Pause Lock, and bundled G7Pair 0.4.6.</p>
+            </div>
+            <a class="btn btn-primary btn-sm" id="finder-cta" href="#download" style="align-self:flex-start;">Download Free ($0)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
@@ -238,16 +295,116 @@
       </div>
     </section>
 
-    <section id="pricing" class="section section-alt">
+    <section id="gallery" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Simple One-Time Pricing</h2>
-            <p class="section-sub">No subscriptions. Lifetime PC license with free PC transfer support. Upgrade anytime by paying only the difference.</p>
+            <h2 class="section-title" data-i18n="gallery.title">App Screenshots</h2>
+            <p class="section-sub" data-i18n="gallery.sub">Real captures taken directly from Firmshift 2.3.0 and T7 Pro 1.1.0 on Windows. Click any image to enlarge.</p>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          <figure class="shot-card" tabindex="0" role="button">
+            <div class="shot-frame">
+              <img src="assets/shot-g7-main.png" alt="Firmshift 2.3.0 Install and Flash Dual-Track Firmware screen" loading="lazy">
+            </div>
+            <figcaption data-i18n="gallery.c1">Firmshift 2.3.0 Dual-Track Firmware Switcher (Wuchang, ZZZ, Stock)</figcaption>
+          </figure>
+          <figure class="shot-card" tabindex="0" role="button">
+            <div class="shot-frame">
+              <img src="assets/shot-g7-studio.png" alt="Firmshift 2.3.0 Controller Studio visual button editor" loading="lazy">
+            </div>
+            <figcaption data-i18n="gallery.c2">Visual Controller Studio with Front / Back diagram &amp; 1-Click Comfort presets</figcaption>
+          </figure>
+          <figure class="shot-card" tabindex="0" role="button">
+            <div class="shot-frame">
+              <img src="assets/shot-g7-themes.png" alt="Firmshift 2.3.0 18 official controller shell themes grid" loading="lazy">
+            </div>
+            <figcaption data-i18n="gallery.c3">All 18 Official Controller Shell Themes included in Everything</figcaption>
+          </figure>
+          <figure class="shot-card" tabindex="0" role="button">
+            <div class="shot-frame">
+              <img src="assets/shot-t7-main.png" alt="Firmshift T7 Pro 1.1.0 compatibility check and stock recovery screen" loading="lazy">
+            </div>
+            <figcaption data-i18n="gallery.c4">Firmshift T7 Pro 1.1.0 Pre-Flight Compatibility Check &amp; Stock Recovery</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="tester" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="tester.title">Live Web Gamepad Tester</h2>
+            <p class="section-sub" data-i18n="tester.sub">Test buttons, stick circularity, triggers, and polling rate right in your browser. Zero upload, runs locally.</p>
+          </div>
+          <div class="cta-row" style="margin-top:0;">
+            <button class="btn btn-secondary btn-sm" id="gt-reset-trail" type="button" data-i18n="tester.reset">Reset Trail</button>
+            <button class="btn btn-primary btn-sm" id="gt-vibe" type="button" disabled data-i18n="tester.vibe">Test Vibration</button>
+          </div>
+        </div>
+        <div class="tester-card">
+          <div class="tester-head">
+            <div class="tester-status-row">
+              <span class="gt-badge" id="gt-status" data-i18n="tester.idle">No controller detected</span>
+              <span class="gt-name" id="gt-name" data-i18n="tester.hint">Plug in a controller via USB or wireless and press any button.</span>
+            </div>
+            <div class="tester-metrics tabular">
+              <div class="gt-metric"><span data-i18n="tester.rate">Polling Rate</span><strong id="gt-hz">0 Hz</strong></div>
+              <div class="gt-metric"><span data-i18n="tester.interval">Interval</span><strong id="gt-ms">0.0 ms</strong></div>
+            </div>
+          </div>
+          <div class="tester-grid">
+            <div class="gt-box">
+              <h3 data-i18n="tester.ls">Left Stick</h3>
+              <svg class="gt-stick-svg" viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="gt-ring" cx="80" cy="80" r="60"></circle>
+                <line class="gt-axis" x1="20" y1="80" x2="140" y2="80"></line>
+                <line class="gt-axis" x1="80" y1="20" x2="80" y2="140"></line>
+                <polyline class="gt-trail" id="gt-ls-trail" points=""></polyline>
+                <circle class="gt-dot" id="gt-ls-dot" cx="80" cy="80" r="7"></circle>
+              </svg>
+              <div class="gt-coords" id="gt-ls-coords">X: 0.000  Y: 0.000</div>
+            </div>
+            <div class="gt-box">
+              <h3 data-i18n="tester.rs">Right Stick</h3>
+              <svg class="gt-stick-svg" viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="gt-ring" cx="80" cy="80" r="60"></circle>
+                <line class="gt-axis" x1="20" y1="80" x2="140" y2="80"></line>
+                <line class="gt-axis" x1="80" y1="20" x2="80" y2="140"></line>
+                <polyline class="gt-trail" id="gt-rs-trail" points=""></polyline>
+                <circle class="gt-dot" id="gt-rs-dot" cx="80" cy="80" r="7"></circle>
+              </svg>
+              <div class="gt-coords" id="gt-rs-coords">X: 0.000  Y: 0.000</div>
+            </div>
+            <div class="gt-box">
+              <h3 data-i18n="tester.triggers">Triggers</h3>
+              <div class="gt-trig-row">
+                <div class="gt-trig-label"><span>LT</span><span class="tabular" id="gt-lt-val">0%</span></div>
+                <div class="gt-bar-track"><div class="gt-bar-fill" id="gt-lt-bar"></div></div>
+              </div>
+              <div class="gt-trig-row">
+                <div class="gt-trig-label"><span>RT</span><span class="tabular" id="gt-rt-val">0%</span></div>
+                <div class="gt-bar-track"><div class="gt-bar-fill" id="gt-rt-bar"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="gt-buttons-grid" id="gt-buttons" aria-label="Controller buttons"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="pricing.title">Simple One-Time Pricing</h2>
+            <p class="section-sub" data-i18n="pricing.sub">No subscriptions. Lifetime PC license with free PC transfer support. Upgrade anytime by paying only the difference.</p>
           </div>
           <div class="mode-switch" role="group" aria-label="Payment method pricing">
-            <button class="mode-btn active" type="button" data-mode="card">Card Checkout (Creem)</button>
-            <button class="mode-btn" type="button" data-mode="direct">Direct 0% Fee (USDT / USDC)</button>
+            <button class="mode-btn active" type="button" data-mode="card" data-i18n="pricing.mode.card">Card Checkout (Creem)</button>
+            <button class="mode-btn" type="button" data-mode="direct" data-i18n="pricing.mode.direct">Direct 0% Fee (USDT / USDC)</button>
           </div>
         </div>
 
@@ -363,8 +520,8 @@
         <div id="direct-crypto" class="crypto-helper">
           <div class="crypto-head">
             <div>
-              <h3>Direct 0%-Fee Crypto Checkout (USDT / USDC)</h3>
-              <p>Select your license tier to filter compatible networks and copy the exact deposit address.</p>
+              <h3 data-i18n="crypto.title">Direct 0%-Fee Crypto Checkout (USDT / USDC)</h3>
+              <p data-i18n="crypto.sub">Select your license tier to filter compatible networks, copy the address, or scan the verified QR code.</p>
             </div>
             <span class="tabular" id="crypto-amount-badge" style="font-weight:700;color:var(--direct);font-size:1.05rem;">Selected: $16 USD</span>
           </div>
@@ -385,7 +542,14 @@
               <div class="wallet-addr">
                 <code>3DUX6cKNNXU8qpw1bvxmry4XbpX64paNpBRJh5cELttp</code>
               </div>
-              <button class="btn btn-secondary btn-sm btn-copy" type="button" data-copy="3DUX6cKNNXU8qpw1bvxmry4XbpX64paNpBRJh5cELttp">Copy Address</button>
+              <div class="wallet-actions">
+                <button class="btn btn-secondary btn-sm btn-qr" type="button" aria-expanded="false" aria-controls="qr-solana" data-i18n="crypto.showqr">Show QR</button>
+                <button class="btn btn-secondary btn-sm btn-copy" type="button" data-i18n="crypto.copy" data-copy="3DUX6cKNNXU8qpw1bvxmry4XbpX64paNpBRJh5cELttp">Copy Address</button>
+              </div>
+              <div class="wallet-qr-panel" id="qr-solana" data-qr-key="solana" hidden>
+                <div class="qr-slot"></div>
+                <div class="qr-note"><strong>Solana (USDT / USDC):</strong> Scan with your mobile wallet. Minimum $0.50. Do not send native <code>SOL</code>.</div>
+              </div>
             </div>
 
             <div class="wallet-row" data-min="5">
@@ -395,9 +559,16 @@
               </div>
               <div class="wallet-addr">
                 <code>0xa2f7b470d6b91776727e9af6bc169eefefcb5efe</code>
-                <div class="wallet-lock-msg">Unavailable under $5 minimum. Use Solana above for $3 orders.</div>
+                <div class="wallet-lock-msg" data-i18n="crypto.lock">Unavailable under $5 minimum. Use Solana above for $3 orders.</div>
               </div>
-              <button class="btn btn-secondary btn-sm btn-copy" type="button" data-copy="0xa2f7b470d6b91776727e9af6bc169eefefcb5efe">Copy Address</button>
+              <div class="wallet-actions">
+                <button class="btn btn-secondary btn-sm btn-qr" type="button" aria-expanded="false" aria-controls="qr-evm" data-i18n="crypto.showqr">Show QR</button>
+                <button class="btn btn-secondary btn-sm btn-copy" type="button" data-i18n="crypto.copy" data-copy="0xa2f7b470d6b91776727e9af6bc169eefefcb5efe">Copy Address</button>
+              </div>
+              <div class="wallet-qr-panel" id="qr-evm" data-qr-key="evm" hidden>
+                <div class="qr-slot"></div>
+                <div class="qr-note"><strong>EVM Universal (USDT / USDC):</strong> Minimum $5. Arbitrum USDC arrives 100%; other chains bridge via Rhino.fi.</div>
+              </div>
             </div>
 
             <div class="wallet-row" data-min="5">
@@ -407,9 +578,16 @@
               </div>
               <div class="wallet-addr">
                 <code>TPNn4EX8kmTMnE4GHFMYyhg6iBNBdftVAn</code>
-                <div class="wallet-lock-msg">Unavailable under $5 minimum. Use Solana above for $3 orders.</div>
+                <div class="wallet-lock-msg" data-i18n="crypto.lock">Unavailable under $5 minimum. Use Solana above for $3 orders.</div>
               </div>
-              <button class="btn btn-secondary btn-sm btn-copy" type="button" data-copy="TPNn4EX8kmTMnE4GHFMYyhg6iBNBdftVAn">Copy Address</button>
+              <div class="wallet-actions">
+                <button class="btn btn-secondary btn-sm btn-qr" type="button" aria-expanded="false" aria-controls="qr-tron" data-i18n="crypto.showqr">Show QR</button>
+                <button class="btn btn-secondary btn-sm btn-copy" type="button" data-i18n="crypto.copy" data-copy="TPNn4EX8kmTMnE4GHFMYyhg6iBNBdftVAn">Copy Address</button>
+              </div>
+              <div class="wallet-qr-panel" id="qr-tron" data-qr-key="tron" hidden>
+                <div class="qr-slot"></div>
+                <div class="qr-note"><strong>Tron TRC-20 (USDT only):</strong> Minimum $5. Do not send native <code>TRX</code>.</div>
+              </div>
             </div>
           </div>
 
@@ -462,8 +640,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Free Open-Source Project: USB Multi-Hub X360</h2>
-            <p class="section-sub">GPL-3.0 DashLaunch plugin for Xbox 360 RGH, JTAG, BadUpdate, and ABadAvatar consoles. Completely free with full source code on GitHub.</p>
+            <h2 class="section-title" data-i18n="oss.title">Free Open-Source Project: USB Multi-Hub X360</h2>
+            <p class="section-sub" data-i18n="oss.sub">GPL-3.0 DashLaunch plugin for Xbox 360 RGH, JTAG, BadUpdate, and ABadAvatar consoles. Completely free with full source code on GitHub.</p>
           </div>
         </div>
         <div class="oss-card">
@@ -505,10 +683,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Download &amp; Verification</h2>
-            <p class="section-sub">Official compiled packages are hosted on GitHub Releases. Copy and verify the SHA-256 checksum after downloading.</p>
+            <h2 class="section-title" data-i18n="dl.title">Download &amp; Verification</h2>
+            <p class="section-sub" data-i18n="dl.sub">Official compiled packages are hosted on GitHub Releases. Copy and verify the SHA-256 checksum after downloading.</p>
           </div>
-          <a class="btn btn-primary" href="https://github.com/FirmshiftLabs/Firmshift/releases/latest">Open GitHub Releases (latest)</a>
+          <a class="btn btn-primary" href="https://github.com/FirmshiftLabs/Firmshift/releases/latest" data-i18n="dl.btn">Open GitHub Releases (latest)</a>
         </div>
         <div class="table-wrap">
           <table>
@@ -552,62 +730,108 @@
       </div>
     </section>
 
+    <section id="changelog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="cl.title">Recent Releases</h2>
+            <p class="section-sub" data-i18n="cl.sub">Latest public builds across Firmshift G7 Pro, T7 Pro, and USB Multi-Hub X360.</p>
+          </div>
+        </div>
+        <div class="cl-grid">
+          <article class="cl-card">
+            <div class="cl-head">
+              <h3>Firmshift 2.3.0 (G7 Pro)</h3>
+              <span class="cl-date">2026-12</span>
+            </div>
+            <ul class="cl-list">
+              <li>Visual Controller Studio with 22-button front and back diagram</li>
+              <li>Dual-Track official firmware switcher (5.4.2/6.3.7 and 5.4.4/6.3.9)</li>
+              <li>Bundled G7Pair 0.4.6 Free and native license hardening</li>
+            </ul>
+          </article>
+          <article class="cl-card">
+            <div class="cl-head">
+              <h3>Firmshift 1.1.0 (T7 Pro)</h3>
+              <span class="cl-date">2026-12</span>
+            </div>
+            <ul class="cl-list">
+              <li>Free hardware compatibility check blocking wired-only models</li>
+              <li>Free official stock recovery (Controller V1.24 / Receiver V1.11)</li>
+              <li>RetroGreen keep-identity and White Sugar appearance options</li>
+            </ul>
+          </article>
+          <article class="cl-card">
+            <div class="cl-head">
+              <h3>USB Multi-Hub X360 v0.3.0</h3>
+              <span class="cl-date">2026-12</span>
+            </div>
+            <ul class="cl-list">
+              <li>Merged 5 Xbox 360 plugins into 1 DashLaunch slot (GPL-3.0)</li>
+              <li>48 kHz UAC1/UAC2 USB audio, 5.1 downmix, and 16 kHz mic capture</li>
+              <li>Safe RAM-only operation targeting Retail kernel 17559</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="faq" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-sub">Straight answers on compatibility, updates, antivirus warnings, and license transfers.</p>
+            <h2 class="section-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+            <p class="section-sub" data-i18n="faq.sub">Straight answers on compatibility, updates, antivirus warnings, and license transfers.</p>
           </div>
         </div>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>
-              <span>Why does the official GameSir Nexus app fail to update my dongle to special-edition firmware?</span>
+              <span data-i18n="faq.q1">Why does the official GameSir Nexus app fail to update my dongle to special-edition firmware?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </summary>
             <div class="faq-body">
-              <p>The original GameSir Nexus updater only targets factory-shipped special-edition dongles. Firmshift flashes official GameSir firmware packages adapted for newer standard factory dongle batches.</p>
+              <p data-i18n="faq.a1">The original GameSir Nexus updater only targets factory-shipped special-edition dongles. Firmshift flashes official GameSir firmware packages adapted for newer standard factory dongle batches.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>Why did my antivirus or Windows SmartScreen show a warning?</span>
+              <span data-i18n="faq.q2">Why did my antivirus or Windows SmartScreen show a warning?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </summary>
             <div class="faq-body">
-              <p>Firmshift is an unsigned Windows desktop utility that communicates with local USB and controller driver interfaces, which can trigger heuristic warnings on some scanners. Every release is checked with Microsoft Defender before upload. Verify the SHA-256 checksum on this page before running.</p>
+              <p data-i18n="faq.a2">Firmshift is an unsigned Windows desktop utility that communicates with local USB and controller driver interfaces, which can trigger heuristic warnings on some scanners. Every release is checked with Microsoft Defender before upload. Verify the SHA-256 checksum on this page before running.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>What happens if I change PCs or reinstall Windows?</span>
+              <span data-i18n="faq.q3">What happens if I change PCs or reinstall Windows?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </summary>
             <div class="faq-body">
-              <p>Your lifetime license can be transferred to a new PC free of charge. Open Firmshift on the new PC, export your request file, and send it to support with your previous receipt or license info.</p>
+              <p data-i18n="faq.a3">Your lifetime license can be transferred to a new PC free of charge. Open Firmshift on the new PC, export your request file, and send it to support with your previous receipt or license info.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>Will Firmshift T7 Pro work on my wired-only T7 or T7 Pro Floral?</span>
+              <span data-i18n="faq.q4">Will Firmshift T7 Pro work on my wired-only T7 or T7 Pro Floral?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </summary>
             <div class="faq-body">
-              <p>No. Wired-only models lack 2.4G wireless hardware. Download the free check tool first; it detects your hardware and automatically blocks unsupported models before checkout.</p>
+              <p data-i18n="faq.a4">No. Wired-only models lack 2.4G wireless hardware. Download the free check tool first; it detects your hardware and automatically blocks unsupported models before checkout.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>How do I contact support or report an issue?</span>
+              <span data-i18n="faq.q5">How do I contact support or report an issue?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </summary>
             <div class="faq-body">
-              <p>Email <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a> or message Discord <code>karlliyon</code>. Guides and hardware tests are posted on <a href="https://www.youtube.com/@Karlliyon1">YouTube (@Karlliyon1)</a>.</p>
+              <p data-i18n="faq.a5">Email support@firmshiftlabs.com or message Discord karlliyon. Guides and hardware tests are posted on YouTube (@Karlliyon1).</p>
             </div>
           </details>
         </div>
@@ -636,174 +860,46 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          var current = document.documentElement.getAttribute('data-theme');
-          var next = current === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try {
-            window.localStorage.setItem('firmshift_theme', next);
-          } catch (e) {}
-        });
-      }
+  <div class="quick-dock" id="quick-dock" aria-label="Quick navigation">
+    <nav class="dock-menu" id="dock-menu" hidden aria-label="Section shortcuts">
+      <a href="#finder" data-i18n="nav.finder">Finder</a>
+      <a href="#gallery" data-i18n="nav.gallery">Screenshots</a>
+      <a href="#tester" data-i18n="nav.tester">Tester</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#direct-crypto">Direct Crypto</a>
+      <a href="#opensource" data-i18n="nav.opensource">Open Source</a>
+      <a href="#download" data-i18n="nav.download">Download</a>
+      <a href="#changelog" data-i18n="cl.title">Recent Releases</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="dock-row">
+      <button class="dock-btn" id="dock-jump-btn" type="button" aria-expanded="false" aria-controls="dock-menu">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+        <span data-i18n="dock.jump">Jump</span>
+      </button>
+      <button class="dock-btn dock-btn-top" id="dock-top-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        <span data-i18n="dock.top">Top</span>
+      </button>
+    </div>
+  </div>
 
-      var wbTabs = document.querySelectorAll('.wb-tab');
-      wbTabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var target = btn.getAttribute('data-wb');
-          wbTabs.forEach(function (b) {
-            var active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', active ? 'true' : 'false');
-          });
-          document.querySelectorAll('.wb-panel').forEach(function (panel) {
-            panel.classList.toggle('active', panel.id === 'wb-' + target);
-          });
-        });
-      });
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="assets/shot-g7-main.png" alt="Screenshot preview">
+      <div class="lightbox-bar">
+        <span class="lightbox-cap" id="lb-caption"></span>
+        <div class="dock-row">
+          <button class="btn btn-secondary btn-sm" id="lb-prev" type="button" aria-label="Previous screenshot">Prev</button>
+          <button class="btn btn-secondary btn-sm" id="lb-next" type="button" aria-label="Next screenshot">Next</button>
+          <button class="btn btn-primary btn-sm" id="lb-close" type="button" aria-label="Close screenshot viewer">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-      var currentMode = 'card';
-      var cryptoBox = document.getElementById('direct-crypto');
-      var amountBadge = document.getElementById('crypto-amount-badge');
-      var modeBtns = document.querySelectorAll('.mode-btn');
-      var tierPills = document.querySelectorAll('.tier-pill');
-      var walletRows = document.querySelectorAll('.wallet-row');
-
-      function selectCryptoTier(tier, scrollToBox) {
-        var amount = 16;
-        tierPills.forEach(function (pill) {
-          var isMatch = pill.getAttribute('data-tier-select') === tier;
-          pill.classList.toggle('active', isMatch);
-          if (isMatch) {
-            amount = parseFloat(pill.getAttribute('data-amount'));
-          }
-        });
-        if (amountBadge) {
-          amountBadge.textContent = 'Selected: $' + amount + ' USD';
-        }
-        walletRows.forEach(function (row) {
-          var minAmt = parseFloat(row.getAttribute('data-min'));
-          var locked = amount < minAmt;
-          row.classList.toggle('locked', locked);
-          var copyBtn = row.querySelector('.btn-copy');
-          if (copyBtn) {
-            copyBtn.disabled = locked;
-          }
-        });
-        if (scrollToBox && cryptoBox) {
-          cryptoBox.classList.add('focused');
-          cryptoBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          window.setTimeout(function () {
-            cryptoBox.classList.remove('focused');
-          }, 1800);
-        }
-      }
-
-      function applyMode(mode) {
-        currentMode = mode;
-        document.body.classList.toggle('mode-direct', mode === 'direct');
-        modeBtns.forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-mode') === mode);
-        });
-        document.querySelectorAll('[data-card][data-direct]').forEach(function (el) {
-          el.textContent = el.getAttribute('data-' + mode);
-        });
-        document.querySelectorAll('.buy-btn').forEach(function (btn) {
-          if (mode === 'direct') {
-            btn.textContent = btn.getAttribute('data-direct-label');
-            btn.setAttribute('href', '#direct-crypto');
-            btn.removeAttribute('target');
-            btn.classList.remove('btn-primary');
-            btn.classList.add('btn-direct');
-          } else {
-            btn.textContent = btn.getAttribute('data-card-label');
-            btn.setAttribute('href', btn.getAttribute('data-card-href'));
-            btn.setAttribute('target', '_blank');
-            btn.setAttribute('rel', 'noopener noreferrer');
-            btn.classList.remove('btn-direct');
-            btn.classList.add('btn-primary');
-          }
-        });
-      }
-
-      modeBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          applyMode(btn.getAttribute('data-mode'));
-        });
-      });
-
-      document.querySelectorAll('.buy-btn').forEach(function (btn) {
-        btn.addEventListener('click', function (ev) {
-          if (currentMode === 'direct') {
-            ev.preventDefault();
-            selectCryptoTier(btn.getAttribute('data-tier'), true);
-          }
-        });
-      });
-
-      tierPills.forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          selectCryptoTier(pill.getAttribute('data-tier-select'), false);
-        });
-      });
-
-      document.querySelectorAll('.btn-copy').forEach(function (btn) {
-        var defaultText = btn.textContent;
-        btn.addEventListener('click', function () {
-          if (btn.disabled) {
-            return;
-          }
-          var val = btn.getAttribute('data-copy');
-          function markCopied() {
-            btn.textContent = 'Copied';
-            btn.classList.add('copied');
-            window.setTimeout(function () {
-              btn.textContent = defaultText;
-              btn.classList.remove('copied');
-            }, 1600);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(val).then(markCopied, function () {
-              markCopied();
-            });
-          } else {
-            var ta = document.createElement('textarea');
-            ta.value = val;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            markCopied();
-          }
-        });
-      });
-
-      if (window.IntersectionObserver) {
-        var navLinks = document.querySelectorAll('.nav a[href^="#"]');
-        var sectionIds = ['features', 'pricing', 'direct-crypto', 'opensource', 'download', 'faq'];
-        var spy = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              var id = entry.target.id;
-              navLinks.forEach(function (link) {
-                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-              });
-            }
-          });
-        }, { rootMargin: '-30% 0px -55% 0px' });
-        sectionIds.forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) {
-            spy.observe(el);
-          }
-        });
-      }
-
-      selectCryptoTier('everything', false);
-    })();
-  </script>
+  <script src="i18n.js"></script>
+  <script src="gamepad-tester.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
