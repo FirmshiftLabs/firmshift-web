@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim License Key | Firmshift</title>
+  <meta name="description" content="Download your offline Firmshift license key after card checkout on Creem.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FirmshiftLabs">
+  <meta property="og:title" content="Claim License Key | Firmshift">
+  <meta property="og:description" content="Upload your Firmshift request .txt file and download your signed license.key.">
+  <meta property="og:url" content="https://firmshiftlabs.com/claim.html">
+  <meta property="og:image" content="https://firmshiftlabs.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css?v=20261225f">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('firmshift_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+            <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+          </svg>
+        </span>
+        <span>Firmshift</span>
+        <span class="brand-tag">by FirmshiftLabs</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#finder">Finder</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#download">Download</a>
+        <a href="claim.html" class="active">Claim Key</a>
+        <a href="index.html#faq">FAQ</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light or dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-doc">
+    <div class="claim-card">
+      <h1>Claim License Key</h1>
+      <p class="meta-line" style="margin-top:0;">For Creem card orders on Firmshift 2.3.1+ and T7 Pro 1.1.1+.</p>
+
+      <div class="claim-alert claim-alert-info" id="claim-status" hidden role="status" aria-live="polite"></div>
+
+      <form id="claim-form" class="claim-form" novalidate>
+        <div class="claim-field">
+          <label for="order-id">Order ID (from Creem receipt or redirect URL)</label>
+          <input type="text" id="order-id" name="orderId" autocomplete="off" placeholder="ord_..." required>
+        </div>
+
+        <div class="claim-field">
+          <label for="buyer-email">Purchase Email</label>
+          <input type="email" id="buyer-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="claim-field">
+          <label for="request-file">Firmshift Request File (.txt)</label>
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="request-file" accept=".txt,text/plain">
+            <p class="drop-title">Drop your <code>request .txt</code> file here or click to choose</p>
+            <p class="drop-sub">Exported inside Firmshift Shop or Order Request dialog on the PC you want to activate.</p>
+          </div>
+          <div class="detect-pill" id="detect-pill" hidden></div>
+          <textarea id="request-text" rows="5" placeholder="Or paste the contents of your request .txt file here..." spellcheck="false"></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="claim-submit" type="submit">Get License Key</button>
+      </form>
+
+      <section class="claim-result" id="claim-result" hidden aria-live="polite">
+        <div class="claim-result-head">
+          <h2 id="result-title">License Ready</h2>
+          <span class="finder-badge" id="result-tier"></span>
+        </div>
+        <textarea id="result-token" rows="4" readonly spellcheck="false" aria-label="Issued license key"></textarea>
+        <div class="cta-row" style="margin-top:14px;">
+          <button class="btn btn-primary" id="btn-download-key" type="button">Download license.key</button>
+          <button class="btn btn-secondary" id="btn-copy-key" type="button">Copy Key</button>
+        </div>
+        <ol class="claim-steps">
+          <li>Open Firmshift on the same Windows PC you used to export the request file.</li>
+          <li>Go to License and import <code>license.key</code> (or paste the copied key).</li>
+        </ol>
+      </section>
+
+      <div class="claim-note">
+        <p><strong>Need manual help?</strong> Direct Crypto orders, tier upgrades, and free PC transfers are still handled directly via Discord <code>karlliyon</code> or <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a>.</p>
+        <p>Each Creem order can claim one offline PC license automatically. If you reinstall Windows or replace your PC, send your order ID and new request file for a free transfer.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>FirmshiftLabs</strong><br>
+          Support: <a href="mailto:support@firmshiftlabs.com">support@firmshiftlabs.com</a> | Discord: <code>karlliyon</code>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="refund.html">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var API_URL = 'https://api.firmshiftlabs.com/api/claim';
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { window.localStorage.setItem('firmshift_theme', next); } catch (e) {}
+        });
+      }
+
+      var orderInput = document.getElementById('order-id');
+      var emailInput = document.getElementById('buyer-email');
+      var fileInput = document.getElementById('request-file');
+      var dropZone = document.getElementById('drop-zone');
+      var reqArea = document.getElementById('request-text');
+      var detectPill = document.getElementById('detect-pill');
+      var statusBox = document.getElementById('claim-status');
+      var form = document.getElementById('claim-form');
+      var submitBtn = document.getElementById('claim-submit');
+      var resultBox = document.getElementById('claim-result');
+      var resultTier = document.getElementById('result-tier');
+      var resultToken = document.getElementById('result-token');
+      var dlBtn = document.getElementById('btn-download-key');
+      var copyBtn = document.getElementById('btn-copy-key');
+      var lastFilename = 'license.key';
+
+      var params = new URLSearchParams(window.location.search);
+      var preOrder = params.get('order_id') || params.get('checkout_id') || '';
+      if (preOrder && orderInput) orderInput.value = preOrder;
+
+      function setStatus(kind, msg) {
+        statusBox.hidden = !msg;
+        statusBox.className = 'claim-alert claim-alert-' + kind;
+        statusBox.textContent = msg || '';
+      }
+
+      function inspectLocalRequest(text) {
+        var clean = (text || '').replace(/^\uFEFF/, '');
+        var g7 = clean.match(/^Hardware ID:\s*([0-9A-Fa-f]{64})\s*$/m);
+        if (g7) {
+          var h = g7[1].toUpperCase();
+          detectPill.hidden = false;
+          detectPill.className = 'detect-pill ok';
+          detectPill.textContent = 'Detected: Firmshift G7 Pro (' + h.slice(0, 6) + '...' + h.slice(-6) + ')';
+          return true;
+        }
+        var t7 = clean.match(/^MachineID=([0-9A-Fa-f]{64})\s*$/m);
+        if (t7) {
+          var m = t7[1].toUpperCase();
+          detectPill.hidden = false;
+          detectPill.className = 'detect-pill ok';
+          detectPill.textContent = 'Detected: Firmshift T7 Pro (' + m.slice(0, 6) + '...' + m.slice(-6) + ')';
+          return true;
+        }
+        if (clean.trim().length > 10) {
+          detectPill.hidden = false;
+          detectPill.className = 'detect-pill warn';
+          detectPill.textContent = 'Could not detect a valid Hardware ID yet.';
+        } else {
+          detectPill.hidden = true;
+        }
+        return false;
+      }
+
+      function readFile(file) {
+        if (!file) return;
+        if (file.size > 65536) {
+          setStatus('error', 'Selected file is too large. Upload the .txt request exported by Firmshift.');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          reqArea.value = String(reader.result || '');
+          inspectLocalRequest(reqArea.value);
+          setStatus('info', '');
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files[0]) readFile(fileInput.files[0]);
+      });
+      reqArea.addEventListener('input', function () {
+        inspectLocalRequest(reqArea.value);
+      });
+
+      ['dragenter', 'dragover'].forEach(function (evName) {
+        dropZone.addEventListener(evName, function (ev) {
+          ev.preventDefault();
+          dropZone.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (evName) {
+        dropZone.addEventListener(evName, function (ev) {
+          ev.preventDefault();
+          dropZone.classList.remove('dragover');
+        });
+      });
+      dropZone.addEventListener('drop', function (ev) {
+        if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+          readFile(ev.dataTransfer.files[0]);
+        }
+      });
+
+      form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        resultBox.hidden = true;
+        var orderId = orderInput.value.trim();
+        var email = emailInput.value.trim();
+        var requestText = reqArea.value;
+
+        if (!orderId || !email || !requestText.trim()) {
+          setStatus('error', 'Fill in your Order ID, purchase email, and request .txt file.');
+          return;
+        }
+        if (!inspectLocalRequest(requestText)) {
+          setStatus('error', 'Your request .txt does not contain a valid Firmshift G7 Pro or T7 Pro Hardware ID.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Checking order...';
+        setStatus('info', 'Verifying your Creem order and signing your license key.');
+
+        try {
+          var resp = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderId: orderId, email: email, requestText: requestText })
+          });
+          var data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok || !data.ok) {
+            setStatus('error', data.error || 'Could not claim license key. Check your order details and try again.');
+            return;
+          }
+          lastFilename = data.filename || 'license.key';
+          resultTier.textContent = data.tierLabel || '';
+          resultToken.value = data.token || '';
+          resultBox.hidden = false;
+          setStatus('ok', data.reused ? 'Existing license key retrieved for this PC.' : 'License key generated and ready to download.');
+        } catch (err) {
+          setStatus('error', 'Claim server is currently unreachable. If you just paid, contact Discord karlliyon or support@firmshiftlabs.com with your receipt and request .txt.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Get License Key';
+        }
+      });
+
+      dlBtn.addEventListener('click', function () {
+        var blob = new Blob([resultToken.value + '\n'], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = lastFilename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      copyBtn.addEventListener('click', function () {
+        var val = resultToken.value;
+        function done() {
+          copyBtn.textContent = 'Copied';
+          window.setTimeout(function () { copyBtn.textContent = 'Copy Key'; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done, done);
+        } else {
+          resultToken.select();
+          document.execCommand('copy');
+          done();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
