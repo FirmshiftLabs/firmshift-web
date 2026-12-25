@@ -4,8 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Firmshift | Windows Utility for GameSir G7 Pro &amp; T7 Pro</title>
-  <meta name="description" content="Windows desktop utility for GameSir G7 Pro and T7 Pro (Tri-Mode) controllers. Onboard profile studio, official firmware management, wireless Xbox support, and 2.4G receiver re-pairing.">
+  <meta name="description" content="Windows desktop utility for GameSir G7 Pro and T7 Pro (Tri-Mode) controllers, plus open-source USB Multi-Hub X360 for Xbox 360.">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('firmshift_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -24,9 +34,19 @@
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="#direct-crypto">Direct Crypto</a>
+        <a href="#opensource">Open Source</a>
         <a href="#download">Download</a>
         <a href="#faq">FAQ</a>
         <a href="mailto:support@firmshiftlabs.com">Support</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light or dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -62,12 +82,13 @@
           </div>
         </div>
 
-        <aside class="workbench" aria-label="Firmshift release overview">
+        <aside class="workbench" aria-label="FirmshiftLabs tools overview">
           <div class="workbench-bar">
-            <span>Release Inspector</span>
-            <div class="workbench-tabs" role="tablist" aria-label="Controller editions">
-              <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb="g7">G7 Pro 2.3.0</button>
-              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="t7">T7 Pro 1.1.0</button>
+            <span>At a Glance</span>
+            <div class="workbench-tabs" role="tablist" aria-label="Tools">
+              <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb="g7">G7 Pro</button>
+              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="t7">T7 Pro</button>
+              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="x360">Xbox 360 Hub</button>
             </div>
           </div>
           <div class="workbench-body">
@@ -85,26 +106,26 @@
                   <rect x="52" y="21" width="16" height="5" rx="2"></rect>
                 </svg>
                 <div class="pad-meta">
-                  <strong>Firmshift 2.3.0</strong>
-                  <span>Controller Studio + bundled G7Pair 0.4.6</span>
+                  <strong>Firmshift for G7 Pro</strong>
+                  <span>Windows studio, firmware switcher, and 2.4G pairing</span>
                 </div>
               </div>
               <div class="spec-rows">
                 <div class="spec-row">
-                  <span class="spec-key">Dual-Track FW</span>
-                  <span class="spec-val tabular">5.4.2 / 6.3.7 &amp; 5.4.4 / 6.3.9</span>
+                  <span class="spec-key">Wireless Xbox Play</span>
+                  <span class="spec-val">Included Free</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Xbox 360 Mode</span>
-                  <span class="spec-val tabular">Free v6.19 / v6.20 (48 kHz)</span>
+                  <span class="spec-key">Xbox 360 Wireless + Mic</span>
+                  <span class="spec-val">Included Free</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Live Input Tester</span>
-                  <span class="spec-val tabular">250 Hz front &amp; back map</span>
+                  <span class="spec-key">Controller Studio</span>
+                  <span class="spec-val">22 Buttons &amp; 4 Profiles</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Archive Size</span>
-                  <span class="spec-val tabular">66,408,570 bytes</span>
+                  <span class="spec-key">Factory Stock Restore</span>
+                  <span class="spec-val">1-Click Revert</span>
                 </div>
               </div>
             </div>
@@ -123,26 +144,59 @@
                   <path d="M55 24h10" stroke-width="2.4"></path>
                 </svg>
                 <div class="pad-meta">
-                  <strong>Firmshift T7 Pro 1.1.0</strong>
-                  <span>Dedicated Tri-Mode wireless unlock utility</span>
+                  <strong>Firmshift for T7 Pro</strong>
+                  <span>Tri-Mode wireless Xbox unlock with safe pre-check</span>
                 </div>
               </div>
               <div class="spec-rows">
                 <div class="spec-row">
-                  <span class="spec-key">Supported Units</span>
-                  <span class="spec-val">RetroGreen Hall / TMR / Sugar</span>
+                  <span class="spec-key">Hardware Pre-Check</span>
+                  <span class="spec-val">Free Before Purchase</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Wired-Only Guard</span>
-                  <span class="spec-val">Auto-blocks before checkout</span>
+                  <span class="spec-key">Wireless Xbox Play</span>
+                  <span class="spec-val">Uses Stock 2.4G Dongle</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Stock Recovery</span>
-                  <span class="spec-val tabular">Free V1.24 / V1.11</span>
+                  <span class="spec-key">Wired-Only Models</span>
+                  <span class="spec-val">Auto-Blocked Safely</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Archive Size</span>
-                  <span class="spec-val tabular">53,983,158 bytes</span>
+                  <span class="spec-key">Factory Stock Recovery</span>
+                  <span class="spec-val">Included Free</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-panel" id="wb-x360" role="tabpanel">
+              <div class="pad-stage">
+                <svg class="pad-svg" viewBox="0 0 120 74" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="20" y="16" width="80" height="42" rx="8"></rect>
+                  <path d="M36 37h48M48 27v20M72 27v20"></path>
+                  <circle cx="48" cy="37" r="4"></circle>
+                  <circle cx="72" cy="37" r="4"></circle>
+                </svg>
+                <div class="pad-meta">
+                  <strong>USB Multi-Hub X360</strong>
+                  <span>Open-source DashLaunch plugin for Xbox 360</span>
+                </div>
+              </div>
+              <div class="spec-rows">
+                <div class="spec-row">
+                  <span class="spec-key">DashLaunch Usage</span>
+                  <span class="spec-val">1 Slot (5 Plugins Merged)</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">USB Audio &amp; Mic</span>
+                  <span class="spec-val">48 kHz Audio + 5.1 Mix</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Modern Controllers</span>
+                  <span class="spec-val">Up to 4 Xbox One / Series</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">License</span>
+                  <span class="spec-val">Free (GPL-3.0 Open Source)</span>
                 </div>
               </div>
             </div>
@@ -252,7 +306,10 @@
           </article>
 
           <article class="card card-highlight">
-            <h3>Everything</h3>
+            <div class="card-title-row">
+              <h3>Everything</h3>
+              <span class="tier-tag">Popular</span>
+            </div>
             <div class="price-row">
               <div class="price" data-card="$18" data-direct="$16">$18</div>
               <span class="price-alt" data-card="Direct: $16" data-direct="Card: $18">Direct: $16</span>
@@ -401,7 +458,50 @@
       </div>
     </section>
 
-    <section id="download" class="section section-alt">
+    <section id="opensource" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Free Open-Source Project: USB Multi-Hub X360</h2>
+            <p class="section-sub">GPL-3.0 DashLaunch plugin for Xbox 360 RGH, JTAG, BadUpdate, and ABadAvatar consoles. Completely free with full source code on GitHub.</p>
+          </div>
+        </div>
+        <div class="oss-card">
+          <div>
+            <h3>USB Multi-Hub X360 (v0.3.0)</h3>
+            <p>Merges five open-source Xbox 360 controller and audio plugins into a single System DLL (<code>USB_MULTI_HUB_X360.xex</code>) so they run together without hook collisions. Pairs cleanly with Firmshift's free Xbox 360 Mode for GameSir G7 Pro.</p>
+            <ul class="oss-modules">
+              <li><strong>UsbdSecPatch</strong> for unlocking third-party USB devices at cold boot.</li>
+              <li><strong>XInputCapsPatch</strong> for reporting controller and instrument capability flags cleanly.</li>
+              <li><strong>USB Audio 360</strong> for 48 kHz UAC1/UAC2 playback, 5.1-to-stereo downmix, and 16 kHz mic capture.</li>
+              <li><strong>Xbox Wireless Adapter Native</strong> for up to 4 wireless Xbox One / Series controllers via the official Microsoft adapter.</li>
+              <li><strong>XboxInput Wired</strong> for up to 4 wired Xbox One, Elite, Series, and PowerA controllers.</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/FirmshiftLabs/USB-Multi-Hub-X360/releases/latest" target="_blank" rel="noopener noreferrer">Download Free (GPL-3.0)</a>
+              <a class="btn btn-secondary" href="https://github.com/FirmshiftLabs/USB-Multi-Hub-X360" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+            </div>
+          </div>
+          <div class="slot-compare">
+            <div class="slot-box">
+              <strong>Before: 5 Separate Plugins</strong>
+              <span>Uses all 5 DashLaunch plugin slots (0 free slots left out of 5).</span>
+            </div>
+            <div class="slot-box slot-box-good">
+              <strong>After: USB_MULTI_HUB_X360.xex</strong>
+              <span>Uses 1 DashLaunch slot (4 free slots left for Aurora, trainers, or other plugins).</span>
+            </div>
+            <div class="slot-box">
+              <strong>Safe RAM-Only Operation</strong>
+              <span>Never writes to NAND. Hold RB on boot to bypass all DashLaunch plugins anytime.</span>
+            </div>
+            <p class="oss-note">Not a Bluetooth dongle driver. Target kernel: Retail 17559 (auto-skips unsupported older kernels safely).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -452,7 +552,7 @@
       </div>
     </section>
 
-    <section id="faq" class="section">
+    <section id="faq" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
@@ -538,6 +638,18 @@
 
   <script>
     (function () {
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme');
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            window.localStorage.setItem('firmshift_theme', next);
+          } catch (e) {}
+        });
+      }
+
       var wbTabs = document.querySelectorAll('.wb-tab');
       wbTabs.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -668,6 +780,27 @@
           }
         });
       });
+
+      if (window.IntersectionObserver) {
+        var navLinks = document.querySelectorAll('.nav a[href^="#"]');
+        var sectionIds = ['features', 'pricing', 'direct-crypto', 'opensource', 'download', 'faq'];
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-30% 0px -55% 0px' });
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) {
+            spy.observe(el);
+          }
+        });
+      }
 
       selectCryptoTier('everything', false);
     })();
