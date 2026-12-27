@@ -72,8 +72,8 @@
       <form id="claim-form" class="claim-form" novalidate>
         <div class="claim-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
           <div class="claim-field">
-            <label for="order-id">Order ID (from Creem receipt or redirect URL)</label>
-            <input type="text" id="order-id" name="orderId" autocomplete="off" placeholder="ord_...">
+            <label for="order-id">Creem Order ID (starts with <code>ord_</code> or <code>ch_</code>, not the <code>G7-</code> / <code>T7-</code> code in request.txt)</label>
+            <input type="text" id="order-id" name="orderId" autocomplete="off" spellcheck="false" placeholder="ord_... (from Creem receipt email or checkout URL)">
           </div>
 
           <div class="claim-field">
@@ -352,6 +352,15 @@
             setStatus('error', 'Fill in your Order ID, purchase email, and request .txt file.');
             return;
           }
+          var extractedOrder = orderId.match(/\b((?:ord|ch)_[A-Za-z0-9]+)\b/);
+          if (extractedOrder && orderId !== extractedOrder[1]) {
+            orderId = extractedOrder[1];
+            orderInput.value = orderId;
+          }
+          if (/^(g7|t7)-[a-z0-9_-]+$/i.test(orderId)) {
+            setStatus('error', 'That is the Firmshift reference code from request.txt, not your Creem Order ID. Paste the ord_... ID from your Creem receipt email or checkout URL.');
+            return;
+          }
           payload = { orderId: orderId, email: email, requestText: requestText };
           submitBtn.textContent = 'Checking order...';
           setStatus('info', 'Verifying your Creem order and signing your license key.');
@@ -367,7 +376,11 @@
           });
           var data = await resp.json().catch(function () { return {}; });
           if (!resp.ok || !data.ok) {
-            setStatus('error', data.error || 'Could not claim license key. Check your details and try again.');
+            var errMsg = data.error || 'Could not claim license key. Check your details and try again.';
+            if (activeTab === 'card' && resp.status === 404 && !/^(ord|ch)_/i.test(orderId)) {
+              errMsg = 'Order not found. Make sure you entered the Creem Order ID starting with ord_ or ch_ from your Creem receipt email.';
+            }
+            setStatus('error', errMsg);
             return;
           }
           lastFilename = data.filename || 'license.key';
